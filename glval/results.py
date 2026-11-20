@@ -57,6 +57,15 @@ def inspect_job(run, job, recipe):
     for key, expected in recipe["completion"].items():
         if raw.get(key) != expected:
             errors.append(f"Completion mismatch: {key}: {raw.get(key)!r} != {expected!r}")
+    if recipe.get("search_budget"):
+        from .budgets import prefix_steps
+        horizon = raw.get("scheduler_steps")
+        if type(horizon) is not int or horizon < 1:
+            errors.append("Search prefix scheduler horizon is not verified")
+        elif (raw.get("expected_steps") != prefix_steps(horizon, recipe["search_budget"]["fraction"])
+              or raw.get("completed_steps") != raw.get("expected_steps")
+              or (recipe["workload"] == "llama" and horizon != recipe["args"]["num_training_steps"])):
+            errors.append("Search prefix update budget does not match the full scheduler horizon")
     if recipe["workload"] == "glue":
         if type(raw.get("expected_steps")) is not int or raw["expected_steps"] <= 0 or raw.get("completed_steps") != raw["expected_steps"]:
             errors.append("GLUE update budget is not verified")

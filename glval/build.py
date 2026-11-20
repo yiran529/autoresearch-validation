@@ -191,5 +191,7 @@ def adapt_formal_runtime(runtime, recipe, method):
         path.write_text(text)
         records.append({"file": str(path.relative_to(runtime)), "before": before, "after": file_hash(path),
                         "reason": "Explicit common ResNet50 architecture: Bottleneck [3,4,6,3], as requested by recipe."})
+    from .budgets import apply_budget_runtime
+    records.extend(apply_budget_runtime(runtime, recipe))
     if records:
         write_json(runtime / "formal_adaptations.json", records)
