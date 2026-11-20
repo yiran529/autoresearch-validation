@@ -1,0 +1,17 @@
+{
+  "status": "planned",
+  "jobs": {
+    "dense-s1243": {
+      "status": "planned"
+    },
+    "greedylore-streamfix-paper-cifar100-v1-s1243": {
+      "status": "planned"
+    },
+    "v5-n033-research-resnet-v1-s1243": {
+      "status": "planned"
+    },
+    "powersgd-paper-r64-s1243": {
+      "status": "planned"
+    }
+  }
+}

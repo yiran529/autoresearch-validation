@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "lrcheck-glue-mnli-final-20261120",
+  "recipe": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-preflight-20261120/inputs/glue-mnli-final/recipe.json",
+  "methods": [
+    "dense",
+    "greedylore-engineer-streamfix-glue-r8-v1",
+    "greedylore-engineer-streamfix-glue-r16-v1",
+    "v5-n033-research-glue-v1",
+    "powersgd-paper-r8"
+  ],
+  "seeds": [
+    1243
+  ],
+  "execution": {
+    "python": "/home/wyr/greedy_lore/.venv/bin/python",
+    "timeout_seconds": 0,
+    "tracking": {
+      "mode": "disabled"
+    },
+    "environment": {
+      "OMP_NUM_THREADS": "4",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "0",
+      "NCCL_DEBUG": "WARN"
+    }
+  }
+}

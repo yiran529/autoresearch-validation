@@ -1,6 +1,129 @@
 {
-  "status": "planned",
-  "cells": {},
-  "trials": {},
-  "reuse_audit": []
+  "status": "running",
+  "cells": {
+    "glue-rte/dense": {
+      "status": "searching",
+      "scores": {},
+      "final_trials": []
+    }
+  },
+  "trials": {
+    "search-b50c54095321bb": {
+      "benchmark": "glue-rte",
+      "method": "dense",
+      "lr": 1e-05,
+      "seed": 1243,
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-b50c54095321bb",
+      "job": "dense-s1243",
+      "recipe_hash": "5f45d8e4ed4630100eb010aa19ed1236433f68f6d3191c398a1c33a659e14a12",
+      "status": "running",
+      "started_at": 1795159061.6619802
+    }
+  },
+  "reuse_audit": [
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/llama130m-muon-full-q0-20261025",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/llama60m-full-q0-20261024",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-60m-three-idle10m-20261107",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-cola-5epochs-20261105",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-integration-smoke-20261104",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mnli-5epochs-20261105",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mnli-evaluation-smoke-20261105",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mrpc-5epochs-20261105",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qnli-5epochs-20261105",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qqp-5epochs-20261105",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-rte-5epochs-20261105",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-20261104",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-5epochs-20261105",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-lr2em5-20261104",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-stsb-5epochs-20261105",
+      "job": "dense-s1243",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108",
+      "job": "resnet18-cifar10-dense",
+      "reason": "training/evaluation recipe or budget differs"
+    },
+    {
+      "trial": "search-b50c54095321bb",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108",
+      "job": "resnet18-cifar100-dense",
+      "reason": "training/evaluation recipe or budget differs"
+    }
+  ],
+  "started_at": 1795159061.0975482
 }

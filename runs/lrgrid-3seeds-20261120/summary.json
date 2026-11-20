@@ -1,0 +1,20 @@
+{
+  "status": "running",
+  "study_hash": "4018e6662e6d07fad3462c31bcad05b83f5c04aca04bd9401ccb5ddc4c264653",
+  "groups": {},
+  "glue_equal_task_mean_x100": {},
+  "counts": {
+    "planned": 0,
+    "running": 1,
+    "completed": 0,
+    "reused": 0,
+    "diverged": 0,
+    "failed": 0
+  },
+  "limitations": [
+    "30% prefix metrics are a proxy, not proof of full-budget optimal LR.",
+    "Search seed participates in final three-seed results.",
+    "GLUE reports development metrics; no held-out test claim.",
+    "Paths, sizes and mtimes; SHA256 for files <=2MiB. Historical data bytes were not independently archived."
+  ]
+}

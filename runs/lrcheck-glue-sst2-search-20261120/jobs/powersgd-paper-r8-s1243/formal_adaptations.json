@@ -1,0 +1,14 @@
+[
+  {
+    "file": "comm_hooks/powerSGD_hook.py",
+    "before": "961f08598f6123922a4f3d4ddbbb3ce1fee04faf381338e1b344d5435d0ae883",
+    "after": "ba49b4f33dcc921d634302f8817d570c8605dd44c8bd4b856a6a33536f83f857",
+    "reason": "Apply the adapter's named dense exclusions, as in the completed PowerSGD validation."
+  },
+  {
+    "file": "glue/run_glue_no_trainer_HF.py",
+    "before": "713635ecf1d0b31960db6c658cdb757ab1291d2b2fa1bfd8f40b4072ed2f945d",
+    "after": "5a785ee7cd71f3657f7e5594a76d2e8fcec74b6d0defdde2482a1f1ecb1e19a1",
+    "reason": "Explicit search budget, evaluation protocol, training holdout or common AdamW recipe bridge."
+  }
+]
