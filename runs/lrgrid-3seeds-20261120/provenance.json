@@ -1,0 +1,8 @@
+{
+  "authorization": "User approved reviewed experimental design and instructed 开始 on 2026-11-20",
+  "entrypoint": "python3 -m glval study-run runs/lrgrid-3seeds-20261120 --gpus 4,5,6,7 --execute",
+  "tmux_session": "glval-lrgrid-20261120",
+  "scope": "60M/130M,8 GLUE tasks,CIFAR10/100; excludes350M/timing",
+  "verification": "runs/lrgrid-preflight-20261120/verification.json",
+  "legacy_mutation": false
+}

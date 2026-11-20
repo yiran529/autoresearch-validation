@@ -121,7 +121,7 @@ GPU 锁只协调本项目。使用明确划分的 GPU allocation，不能认为�
 
 结果需同时通过：进程成功、预算/样本条件、有限质量指标、每 rank hook 执行和源码身份检查。
 报告提供逐 seed 指标差和总墙钟加速比，不强制总分；总墙钟包含初始化与评估，不是纯训练速度。
-没有自动缓存复用、科学胜出判定、自动调参或自动回写 CORAL。
+单次 run 不执行自动选参或回写 CORAL；下述 study 接口提供显式冻结的 LR 搜索与严格结果复用，不作科学胜出判定。
 当前没有实际 workload 多卡 smoke、性能对照或收敛证据。完成接入后再按用户授权补充，不把静态检查标成完整验证。
 
 ## CPU 验证
@@ -195,3 +195,26 @@ python3 -m glval migrate-campaigns
 本次迁移和独立 Luna CPU 工作流验收见 [验收记录](runs/interface-validation-20261120/verification.json)。
 
 本项目作为 CORAL 的 submodule 管理，旧路径 /home/wyr/greedylore-validation 保留兼容软链接。修改和提交 validation 时在本仓库操作，采用新版本时再在 CORAL 提交子模块引用。开发前检出工作分支。
+
+## LR 搜索与三个 seeds
+
+`study-plan` 冻结候选 LR、方法、预算、数据输入身份、历史来源及已审阅的源码等价记录；不启动训练。
+`study-run` 只通过普通 `make_plan` / `run_plan` 执行每个新 trial，复用必须匹配配置、方法参数、预算、
+实际冻结源码和各 rank 绑定证据。旧完整结果不能代替 30% 指标。历史 campaign 通过只读 manifest 适配，原产物不改写。
+
+```bash
+python3 -m glval study-plan experiments/lr-search-3seeds-20261120.json
+python3 -m glval study-status runs/lrgrid-3seeds-20261120
+python3 -m glval study-report runs/lrgrid-3seeds-20261120
+# 明确授权后在 tmux 中执行；所选四卡必须空闲。
+python3 -m glval study-run runs/lrgrid-3seeds-20261120 --gpus 4,5,6,7 --execute
+```
+
+本轮仅 60M/130M Muon、八项 GLUE、ResNet18 CIFAR10/100；排除350M和timing。
+长实验保留完整 warmup/cosine 调度，在 ceil(30%总步数) 截止评估；短实验使用完整预算。
+每个方法/rank独立选LR，指标相同时选较小LR；边界胜出最多向外扩一个2倍点。
+数值发散记为无效候选；执行故障停止研究以免从不完整网格选参，不自动重试或替换失败seed。
+最终seed1243/1244/1245，1243参与过选参，报告均值和样本标准差，不能称独立确认。
+CIFAR搜索固定分层留出10%训练样本，搜索40epochs为14080步，最终全训练集40epochs为15640步。
+只在成功的新GLUE trial结束后移除其`tokenized-*.arrow`可重建缓存，保留所有核心指标和原始运行证据。
+历史数据没有完整字节归档；复用记录会明确本地路径、协议和输入身份的证据限制。

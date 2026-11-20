@@ -1,0 +1,1220 @@
+{
+  "reviewed_sources": [
+    {
+      "path": "glue/run_glue_no_trainer_HF.py",
+      "old_sha256": "87e2d3083e014c3dc3d22ef9dc1ccf3e97ea7543b3ea37296caebe66bd3bec8c",
+      "new_sha256": "a124abd787390c409c5fc50938723afa930c646a8c33537de9e248d509ce0f09",
+      "reason": "Reviewed evaluation-only tail changes: both splits retained; gather_for_metrics replaces equivalent final-batch slicing, no_grad preserved, no model/data/optimizer/training-loop changes."
+    },
+    {
+      "path": "glval/bridge.py",
+      "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+      "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+      "reason": "Reviewed diff: completion_evidence alone adds optional prefix target and protocol metadata; all full-budget update/hook/training behavior remains identical."
+    },
+    {
+      "path": "glval/budgets.py",
+      "old_sha256": null,
+      "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+      "reason": "New runtime helper module; full recipes without split/prefix do not call budget logic. Explicit MNLI evaluation uses equivalent prepared-loader deduplication."
+    },
+    {
+      "path": "pytorch-cifar/train_ddp.py",
+      "old_sha256": "28e6df2a661937c02633879a828834e31bb9938476fe35ad7e85767d37f67033",
+      "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+      "reason": "Reviewed full-train AST diff: AdamW literal betas/eps become CLI defaults .9/.999/1e-8 supplied identically; config/tracker metadata and completion assertions added; initialization, datasets, augmentations, updates and epoch cosine unchanged."
+    },
+    {
+      "path": "pytorch-cifar/train_ddp.py",
+      "old_sha256": "49fffdc2012e6712dbd5bc001647f7b8c3fb6aab35bca750de55d0727fe15804",
+      "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+      "reason": "Reviewed full-train AST diff: AdamW literal betas/eps become CLI defaults .9/.999/1e-8 supplied identically; config/tracker metadata and completion assertions added; initialization, datasets, augmentations, updates and epoch cosine unchanged."
+    },
+    {
+      "path": "pytorch-cifar/train_ddp.py",
+      "old_sha256": "5fa37880bdc66ddfaef29dfc5e685b535fa859b92393427ff6da705404d22910",
+      "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+      "reason": "Reviewed full-train AST diff: AdamW literal betas/eps become CLI defaults .9/.999/1e-8 supplied identically; config/tracker metadata and completion assertions added; initialization, datasets, augmentations, updates and epoch cosine unchanged."
+    }
+  ],
+  "reviewed_recipes": [
+    {
+      "old_sha256": "4838f1d712e45fb112de66fd05cc745536604bb2ed237e14eaf40b089c08ab3d",
+      "new_sha256": "6f5892c9040fa65ce3063119c68243eabc90d7a316dac1c9645eb0b76a1dda64",
+      "reason": "MNLI old driver already retains both final splits and deduplicates mismatched tails; v2 is an explicit declaration of equivalent evaluation, reviewed by independent code reviewer."
+    }
+  ],
+  "candidates": [
+    {
+      "benchmark": "glue-rte",
+      "method": "powersgd-paper-r8",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-rte-r8-20261109/plan.json",
+      "prior_job": "powersgd-paper-r8-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-rte",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-rte-5epochs-20261105/plan.json",
+      "prior_job": "dense-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-rte",
+      "method": "greedylore-engineer-streamfix-glue-r8-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-rte-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r8-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-rte",
+      "method": "greedylore-engineer-streamfix-glue-r16-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-rte-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r16-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-rte",
+      "method": "v5-n033-research-glue-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-rte-5epochs-20261105/plan.json",
+      "prior_job": "v5-n033-research-glue-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mrpc",
+      "method": "powersgd-paper-r8",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-mrpc-r8-20261109/plan.json",
+      "prior_job": "powersgd-paper-r8-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mrpc",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mrpc-5epochs-20261105/plan.json",
+      "prior_job": "dense-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mrpc",
+      "method": "greedylore-engineer-streamfix-glue-r8-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mrpc-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r8-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mrpc",
+      "method": "greedylore-engineer-streamfix-glue-r16-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mrpc-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r16-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mrpc",
+      "method": "v5-n033-research-glue-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mrpc-5epochs-20261105/plan.json",
+      "prior_job": "v5-n033-research-glue-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-stsb",
+      "method": "powersgd-paper-r8",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-stsb-r8-20261109/plan.json",
+      "prior_job": "powersgd-paper-r8-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-stsb",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-stsb-5epochs-20261105/plan.json",
+      "prior_job": "dense-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-stsb",
+      "method": "greedylore-engineer-streamfix-glue-r8-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-stsb-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r8-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-stsb",
+      "method": "greedylore-engineer-streamfix-glue-r16-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-stsb-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r16-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-stsb",
+      "method": "v5-n033-research-glue-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-stsb-5epochs-20261105/plan.json",
+      "prior_job": "v5-n033-research-glue-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-cola",
+      "method": "powersgd-paper-r8",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-cola-r8-20261109/plan.json",
+      "prior_job": "powersgd-paper-r8-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-cola",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-cola-5epochs-20261105/plan.json",
+      "prior_job": "dense-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-cola",
+      "method": "greedylore-engineer-streamfix-glue-r8-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-cola-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r8-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-cola",
+      "method": "greedylore-engineer-streamfix-glue-r16-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-cola-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r16-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-cola",
+      "method": "v5-n033-research-glue-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-cola-5epochs-20261105/plan.json",
+      "prior_job": "v5-n033-research-glue-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "cifar10",
+      "method": "powersgd-paper-r64",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-cifar10-r64-20261109/plan.json",
+      "prior_job": "powersgd-paper-r64-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        },
+        {
+          "path": "pytorch-cifar/train_ddp.py",
+          "old_sha256": "49fffdc2012e6712dbd5bc001647f7b8c3fb6aab35bca750de55d0727fe15804",
+          "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "cifar10",
+      "method": "greedylore-streamfix-paper-cifar10-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108/cases.json",
+      "prior_job": "resnet18-cifar10-greedylore-streamfix-paper-cifar10-v1",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        },
+        {
+          "path": "pytorch-cifar/train_ddp.py",
+          "old_sha256": "28e6df2a661937c02633879a828834e31bb9938476fe35ad7e85767d37f67033",
+          "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "cifar10",
+      "method": "v5-n033-research-resnet-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108/cases.json",
+      "prior_job": "resnet18-cifar10-v5-n033-research-resnet-v1",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        },
+        {
+          "path": "pytorch-cifar/train_ddp.py",
+          "old_sha256": "5fa37880bdc66ddfaef29dfc5e685b535fa859b92393427ff6da705404d22910",
+          "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "cifar10",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108/cases.json",
+      "prior_job": "resnet18-cifar10-dense",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        },
+        {
+          "path": "pytorch-cifar/train_ddp.py",
+          "old_sha256": "49fffdc2012e6712dbd5bc001647f7b8c3fb6aab35bca750de55d0727fe15804",
+          "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "cifar100",
+      "method": "powersgd-paper-r64",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-cifar100-r64-20261109/plan.json",
+      "prior_job": "powersgd-paper-r64-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        },
+        {
+          "path": "pytorch-cifar/train_ddp.py",
+          "old_sha256": "49fffdc2012e6712dbd5bc001647f7b8c3fb6aab35bca750de55d0727fe15804",
+          "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "cifar100",
+      "method": "greedylore-streamfix-paper-cifar100-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108/cases.json",
+      "prior_job": "resnet18-cifar100-greedylore-streamfix-paper-cifar100-v1",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        },
+        {
+          "path": "pytorch-cifar/train_ddp.py",
+          "old_sha256": "49fffdc2012e6712dbd5bc001647f7b8c3fb6aab35bca750de55d0727fe15804",
+          "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "cifar100",
+      "method": "v5-n033-research-resnet-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108/cases.json",
+      "prior_job": "resnet18-cifar100-v5-n033-research-resnet-v1",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        },
+        {
+          "path": "pytorch-cifar/train_ddp.py",
+          "old_sha256": "5fa37880bdc66ddfaef29dfc5e685b535fa859b92393427ff6da705404d22910",
+          "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "cifar100",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108/cases.json",
+      "prior_job": "resnet18-cifar100-dense",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        },
+        {
+          "path": "pytorch-cifar/train_ddp.py",
+          "old_sha256": "49fffdc2012e6712dbd5bc001647f7b8c3fb6aab35bca750de55d0727fe15804",
+          "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "llama130m",
+      "method": "greedylore-engineer-streamfix",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/greedylore-streamfix-130m-full-20261025/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "llama130m",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/llama130m-muon-full-q0-20261025/plan.json",
+      "prior_job": "dense-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "llama130m",
+      "method": "powersgd-paper-r32",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-llama130m-r32-20261109/plan.json",
+      "prior_job": "powersgd-paper-r32-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "llama130m",
+      "method": "v5-n033-research",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-final-four-130m-20261031-offline/plan.json",
+      "prior_job": "v5-n033-research-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-sst2",
+      "method": "powersgd-paper-r8",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-sst2-r8-20261109/plan.json",
+      "prior_job": "powersgd-paper-r8-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-sst2",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-5epochs-20261105/plan.json",
+      "prior_job": "dense-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-sst2",
+      "method": "greedylore-engineer-streamfix-glue-r8-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r8-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-sst2",
+      "method": "greedylore-engineer-streamfix-glue-r16-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r16-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-sst2",
+      "method": "v5-n033-research-glue-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-5epochs-20261105/plan.json",
+      "prior_job": "v5-n033-research-glue-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qnli",
+      "method": "powersgd-paper-r8",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-qnli-r8-20261109/plan.json",
+      "prior_job": "powersgd-paper-r8-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qnli",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qnli-5epochs-20261105/plan.json",
+      "prior_job": "dense-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qnli",
+      "method": "greedylore-engineer-streamfix-glue-r8-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qnli-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r8-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qnli",
+      "method": "greedylore-engineer-streamfix-glue-r16-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qnli-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r16-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qnli",
+      "method": "v5-n033-research-glue-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qnli-5epochs-20261105/plan.json",
+      "prior_job": "v5-n033-research-glue-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qqp",
+      "method": "powersgd-paper-r8",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-qqp-r8-20261109/plan.json",
+      "prior_job": "powersgd-paper-r8-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qqp",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qqp-5epochs-20261105/plan.json",
+      "prior_job": "dense-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qqp",
+      "method": "greedylore-engineer-streamfix-glue-r8-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qqp-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r8-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qqp",
+      "method": "greedylore-engineer-streamfix-glue-r16-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qqp-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r16-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-qqp",
+      "method": "v5-n033-research-glue-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qqp-5epochs-20261105/plan.json",
+      "prior_job": "v5-n033-research-glue-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mnli",
+      "method": "powersgd-paper-r8",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-mnli-r8-20261109/plan.json",
+      "prior_job": "powersgd-paper-r8-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glue/run_glue_no_trainer_HF.py",
+          "old_sha256": "87e2d3083e014c3dc3d22ef9dc1ccf3e97ea7543b3ea37296caebe66bd3bec8c",
+          "new_sha256": "a124abd787390c409c5fc50938723afa930c646a8c33537de9e248d509ce0f09",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mnli",
+      "method": "dense",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mnli-5epochs-20261105/plan.json",
+      "prior_job": "dense-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glue/run_glue_no_trainer_HF.py",
+          "old_sha256": "87e2d3083e014c3dc3d22ef9dc1ccf3e97ea7543b3ea37296caebe66bd3bec8c",
+          "new_sha256": "a124abd787390c409c5fc50938723afa930c646a8c33537de9e248d509ce0f09",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mnli",
+      "method": "greedylore-engineer-streamfix-glue-r8-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mnli-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r8-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glue/run_glue_no_trainer_HF.py",
+          "old_sha256": "87e2d3083e014c3dc3d22ef9dc1ccf3e97ea7543b3ea37296caebe66bd3bec8c",
+          "new_sha256": "a124abd787390c409c5fc50938723afa930c646a8c33537de9e248d509ce0f09",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mnli",
+      "method": "greedylore-engineer-streamfix-glue-r16-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mnli-5epochs-20261105/plan.json",
+      "prior_job": "greedylore-engineer-streamfix-glue-r16-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glue/run_glue_no_trainer_HF.py",
+          "old_sha256": "87e2d3083e014c3dc3d22ef9dc1ccf3e97ea7543b3ea37296caebe66bd3bec8c",
+          "new_sha256": "a124abd787390c409c5fc50938723afa930c646a8c33537de9e248d509ce0f09",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "benchmark": "glue-mnli",
+      "method": "v5-n033-research-glue-v1",
+      "history": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mnli-5epochs-20261105/plan.json",
+      "prior_job": "v5-n033-research-glue-v1-s1243",
+      "method_hash_matches": true,
+      "differences": [
+        {
+          "path": "glval/budgets.py",
+          "old_sha256": null,
+          "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+          "approved": true
+        },
+        {
+          "path": "glue/run_glue_no_trainer_HF.py",
+          "old_sha256": "87e2d3083e014c3dc3d22ef9dc1ccf3e97ea7543b3ea37296caebe66bd3bec8c",
+          "new_sha256": "a124abd787390c409c5fc50938723afa930c646a8c33537de9e248d509ce0f09",
+          "approved": true
+        },
+        {
+          "path": "glval/bridge.py",
+          "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+          "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+          "approved": true
+        }
+      ]
+    }
+  ],
+  "excluded_reference": "60M historical Muon in /home/wyr/greedy_lore uses older source/communication and lacks scaffold per-rank/protocol identity; LR reference only, no automatic cache hit."
+}

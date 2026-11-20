@@ -1,0 +1,347 @@
+{
+  "status": "static_pass",
+  "training_executed": false,
+  "plans": [
+    {
+      "benchmark": "glue-rte",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-rte-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-rte",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-rte-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-mrpc",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-mrpc-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-mrpc",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-mrpc-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-stsb",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-stsb-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-stsb",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-stsb-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-cola",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-cola-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-cola",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-cola-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "cifar10",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-cifar10-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "cifar10",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-cifar10-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "cifar100",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-cifar100-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "cifar100",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-cifar100-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "llama60m",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-llama60m-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "llama60m",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-llama60m-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "llama130m",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-llama130m-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "llama130m",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-llama130m-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-sst2",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-sst2-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-sst2",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-sst2-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-qnli",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-qnli-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-qnli",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-qnli-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-qqp",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-qqp-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-qqp",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-qqp-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-mnli",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-mnli-search-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    },
+    {
+      "benchmark": "glue-mnli",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrcheck-glue-mnli-final-20261120",
+      "status": "static_pass",
+      "missing_inputs": [],
+      "training_executed": false,
+      "gpu_preflight_executed": false,
+      "limitations": [
+        "No candidate module imported",
+        "Hook execution, refresh coverage and convergence unverified"
+      ]
+    }
+  ],
+  "scope": "All benchmark/method full and search runtimes compile and required input paths exist; no GPU/real-data behavior tested.",
+  "historical_core_unchanged": {
+    "count": 2341,
+    "changed": []
+  },
+  "independent_review": {
+    "status": "approved",
+    "scope": "Study cache/orchestration, runtime budget/evaluation/AdamW transformations, concrete source/recipe equivalences",
+    "agent": "study_code_review"
+  },
+  "environment": {
+    "python": "/home/wyr/greedy_lore/.venv/bin/python",
+    "torch": "2.4.0+cu121",
+    "transformers": "4.57.6",
+    "datasets": "5.0.1",
+    "evaluate": "0.4.6",
+    "accelerate": "1.15.0"
+  },
+  "reuse_audit": {
+    "initial_short_search_hits": 20,
+    "conditional_final_hits": 52,
+    "llama60m_muon_hits": 0
+  },
+  "cpu_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v",
+    "passed": 97,
+    "failed": 0
+  },
+  "static_plan_limit": "Development-time static fixtures, not execution targets; final study creates fresh child plans using its frozen final scaffold."
+}
