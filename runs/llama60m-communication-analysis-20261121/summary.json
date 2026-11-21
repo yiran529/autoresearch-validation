@@ -1,0 +1,549 @@
+{
+  "scope": "60M, Muon matrixLR.005/scalarLR.001, globalbatch512,8393steps,three seeds; no new training",
+  "communication_definition": "Ideal normalized cluster aggregate sent training tensor bits summed over four ranks; includes gradient collectives and distributed Muon. Excludes headers, initialization and evaluation. Not measured PCIe/NCCL wire traffic.",
+  "allreduce_factor_cluster": 6,
+  "allgather_factor_cluster": 12,
+  "model_elements": 60682496,
+  "assumptions": [
+    "Untied embedding/head, no Linear bias, normal Llama configuration.",
+    "DDP buckets contain complete parameter tensors, all element counts divisible by128, hence no packet padding.",
+    "Muon shape-batch counts divide world_size4, hence no optimizer AllGather padding."
+  ],
+  "per_step_cluster_bits": {
+    "dense_gradient": 5825519616,
+    "dpaq_compressed_gradient": 1456379904,
+    "greedy_ordinary_gradient_including_scores": 2126143488,
+    "greedy_refresh_gradient": 5825519616,
+    "muon_common": 2124976896
+  },
+  "refresh_checks": {
+    "1243": {
+      "expected_steps": [
+        1001,
+        1201,
+        1401,
+        1601,
+        1801,
+        2001,
+        2201,
+        2401,
+        2601,
+        2801,
+        3001,
+        3201,
+        3401,
+        3601,
+        3801,
+        4001,
+        4201,
+        4401,
+        4601,
+        4801,
+        5001,
+        5201,
+        5401,
+        5601,
+        5801,
+        6001,
+        6201,
+        6401,
+        6601,
+        6801,
+        7001,
+        7201,
+        7401,
+        7601,
+        7801,
+        8001,
+        8201
+      ],
+      "logged_steps": [],
+      "evidence_scope": "Inferred from frozen refresh rule, gap200, initial iter0 and final iter8393; refresh INFO messages are absent when logger filters them."
+    },
+    "1244": {
+      "expected_steps": [
+        1001,
+        1201,
+        1401,
+        1601,
+        1801,
+        2001,
+        2201,
+        2401,
+        2601,
+        2801,
+        3001,
+        3201,
+        3401,
+        3601,
+        3801,
+        4001,
+        4201,
+        4401,
+        4601,
+        4801,
+        5001,
+        5201,
+        5401,
+        5601,
+        5801,
+        6001,
+        6201,
+        6401,
+        6601,
+        6801,
+        7001,
+        7201,
+        7401,
+        7601,
+        7801,
+        8001,
+        8201
+      ],
+      "logged_steps": [],
+      "evidence_scope": "Inferred from frozen refresh rule, gap200, initial iter0 and final iter8393; refresh INFO messages are absent when logger filters them."
+    },
+    "1245": {
+      "expected_steps": [
+        1001,
+        1201,
+        1401,
+        1601,
+        1801,
+        2001,
+        2201,
+        2401,
+        2601,
+        2801,
+        3001,
+        3201,
+        3401,
+        3601,
+        3801,
+        4001,
+        4201,
+        4401,
+        4601,
+        4801,
+        5001,
+        5201,
+        5401,
+        5601,
+        5801,
+        6001,
+        6201,
+        6401,
+        6601,
+        6801,
+        7001,
+        7201,
+        7401,
+        7601,
+        7801,
+        8001,
+        8201
+      ],
+      "logged_steps": [],
+      "evidence_scope": "Inferred from frozen refresh rule, gap200, initial iter0 and final iter8393; refresh INFO messages are absent when logger filters them."
+    }
+  },
+  "final_cluster_bits": {
+    "DPAQ": 34427467334400,
+    "GreedyLoRE": 39515906427648
+  },
+  "raw_validation_loss_curves": {
+    "DPAQ": {
+      "1243": {
+        "1": 10.4375,
+        "1000": 4.394860386815385,
+        "2000": 3.8902932853432124,
+        "3000": 3.72871289867711,
+        "4000": 3.631454670732951,
+        "5000": 3.5613447103052076,
+        "6000": 3.512916730941001,
+        "7000": 3.4879770425554146,
+        "8000": 3.4784976273440433,
+        "8393": 3.476813489461912
+      },
+      "1244": {
+        "1": 10.4375,
+        "1000": 4.39499644521463,
+        "2000": 3.8942902091942986,
+        "3000": 3.7317681713910376,
+        "4000": 3.633360111887103,
+        "5000": 3.5642691417261516,
+        "6000": 3.515601820808961,
+        "7000": 3.490254226244828,
+        "8000": 3.4811888813280154,
+        "8393": 3.480113473227459
+      },
+      "1245": {
+        "1": 10.4375,
+        "1000": 4.39509987609567,
+        "2000": 3.888954030062972,
+        "3000": 3.726395270362731,
+        "4000": 3.629058949102191,
+        "5000": 3.5600997439186113,
+        "6000": 3.5116503720861956,
+        "7000": 3.4868706988030045,
+        "8000": 3.477640365816338,
+        "8393": 3.475739183873528
+      }
+    },
+    "GreedyLoRE": {
+      "1243": {
+        "1": 10.4375,
+        "1000": 4.394860386815385,
+        "2000": 4.003164213045783,
+        "3000": 3.815921863453945,
+        "4000": 3.6951842112792748,
+        "5000": 3.6090775798473835,
+        "6000": 3.556165728572388,
+        "7000": 3.532422875463708,
+        "8000": 3.523814387332897,
+        "8393": 3.5222397900219695
+      },
+      "1244": {
+        "1": 10.4375,
+        "1000": 4.39499644521463,
+        "2000": 4.003724775952111,
+        "3000": 3.809547296683693,
+        "4000": 3.6934255426412523,
+        "5000": 3.609306406326585,
+        "6000": 3.5561811917332427,
+        "7000": 3.5329710106164613,
+        "8000": 3.5240831328388773,
+        "8393": 3.522723203511618
+      },
+      "1245": {
+        "1": 10.4375,
+        "1000": 4.39509987609567,
+        "2000": 4.001367863060835,
+        "3000": 3.8105085317958913,
+        "4000": 3.6895935493241243,
+        "5000": 3.6068282046561158,
+        "6000": 3.553777485053107,
+        "7000": 3.529774045650535,
+        "8000": 3.521690710969514,
+        "8393": 3.5204377548684698
+      }
+    }
+  },
+  "comparison": [
+    {
+      "cluster_sent_bits_budget": 16000000000000,
+      "methods": {
+        "DPAQ": {
+          "estimated_validation_loss_mean": 3.704775045219436,
+          "sample_std": 0.002556828042327703,
+          "equivalent_step": 3247.612828746915,
+          "interpolation_bracket": [
+            3000,
+            4000
+          ],
+          "per_seed": {
+            "1243": {
+              "loss": 3.7046305137369444,
+              "equivalent_step": 3247.612828746915,
+              "bracket": [
+                3000,
+                4000
+              ]
+            },
+            "1244": {
+              "loss": 3.7074010734057734,
+              "equivalent_step": 3247.612828746915,
+              "bracket": [
+                3000,
+                4000
+              ]
+            },
+            "1245": {
+              "loss": 3.7022935485155903,
+              "equivalent_step": 3247.612828746915,
+              "bracket": [
+                3000,
+                4000
+              ]
+            }
+          }
+        },
+        "GreedyLoRE": {
+          "estimated_validation_loss_mean": 3.833872969302229,
+          "sample_std": 0.0030672480571731177,
+          "equivalent_step": 2885.298608534343,
+          "interpolation_bracket": [
+            2000,
+            3000
+          ],
+          "per_seed": {
+            "1243": {
+              "loss": 3.837398821493428,
+              "equivalent_step": 2885.298608534343,
+              "bracket": [
+                2000,
+                3000
+              ]
+            },
+            "1244": {
+              "loss": 3.831819723747074,
+              "equivalent_step": 2885.298608534343,
+              "bracket": [
+                2000,
+                3000
+              ]
+            },
+            "1245": {
+              "loss": 3.8324003626661853,
+              "equivalent_step": 2885.298608534343,
+              "bracket": [
+                2000,
+                3000
+              ]
+            }
+          }
+        }
+      },
+      "DPAQ_minus_GreedyLoRE": -0.1290979240827932
+    },
+    {
+      "cluster_sent_bits_budget": 24000000000000,
+      "methods": {
+        "DPAQ": {
+          "estimated_validation_loss_mean": 3.5385493129002317,
+          "sample_std": 0.0020811586733899654,
+          "equivalent_step": 5481.403106219408,
+          "interpolation_bracket": [
+            5000,
+            6000
+          ],
+          "per_seed": {
+            "1243": {
+              "loss": 3.538031330611349,
+              "equivalent_step": 5481.403106219408,
+              "bracket": [
+                5000,
+                6000
+              ]
+            },
+            "1244": {
+              "loss": 3.540840542265239,
+              "equivalent_step": 5481.403106219408,
+              "bracket": [
+                5000,
+                6000
+              ]
+            },
+            "1245": {
+              "loss": 3.536776065824107,
+              "equivalent_step": 5481.403106219408,
+              "bracket": [
+                5000,
+                6000
+              ]
+            }
+          }
+        },
+        "GreedyLoRE": {
+          "estimated_validation_loss_mean": 3.6287274422016855,
+          "sample_std": 0.0016959883736457567,
+          "equivalent_step": 4759.00285510796,
+          "interpolation_bracket": [
+            4000,
+            5000
+          ],
+          "per_seed": {
+            "1243": {
+              "loss": 3.6298290321787405,
+              "equivalent_step": 4759.00285510796,
+              "bracket": [
+                4000,
+                5000
+              ]
+            },
+            "1244": {
+              "loss": 3.629578878009204,
+              "equivalent_step": 4759.00285510796,
+              "bracket": [
+                4000,
+                5000
+              ]
+            },
+            "1245": {
+              "loss": 3.6267744164171116,
+              "equivalent_step": 4759.00285510796,
+              "bracket": [
+                4000,
+                5000
+              ]
+            }
+          }
+        }
+      },
+      "DPAQ_minus_GreedyLoRE": -0.09017812930145386
+    },
+    {
+      "cluster_sent_bits_budget": 32000000000000,
+      "methods": {
+        "DPAQ": {
+          "estimated_validation_loss_mean": 3.4817458015920266,
+          "sample_std": 0.0018140304185479128,
+          "equivalent_step": 7715.1933836919015,
+          "interpolation_bracket": [
+            7000,
+            8000
+          ],
+          "per_seed": {
+            "1243": {
+              "loss": 3.4811974275149735,
+              "equivalent_step": 7715.1933836919015,
+              "bracket": [
+                7000,
+                8000
+              ]
+            },
+            "1244": {
+              "loss": 3.4837707515394385,
+              "equivalent_step": 7715.1933836919015,
+              "bracket": [
+                7000,
+                8000
+              ]
+            },
+            "1245": {
+              "loss": 3.4802692257216674,
+              "equivalent_step": 7715.1933836919015,
+              "bracket": [
+                7000,
+                8000
+              ]
+            }
+          }
+        },
+        "GreedyLoRE": {
+          "estimated_validation_loss_mean": 3.540409913528,
+          "sample_std": 0.0015856235552681348,
+          "equivalent_step": 6632.707101681577,
+          "interpolation_bracket": [
+            6000,
+            7000
+          ],
+          "per_seed": {
+            "1243": {
+              "loss": 3.541143456796344,
+              "equivalent_step": 6632.707101681577,
+              "bracket": [
+                6000,
+                7000
+              ]
+            },
+            "1244": {
+              "loss": 3.5414959453093395,
+              "equivalent_step": 6632.707101681577,
+              "bracket": [
+                6000,
+                7000
+              ]
+            },
+            "1245": {
+              "loss": 3.5385903384783166,
+              "equivalent_step": 6632.707101681577,
+              "bracket": [
+                6000,
+                7000
+              ]
+            }
+          }
+        }
+      },
+      "DPAQ_minus_GreedyLoRE": -0.05866411193597321
+    }
+  ],
+  "limitations": [
+    "Communication reconstructed from frozen source and shapes, not measured.",
+    "Losses at common bit budgets are linearly interpolated between1000step validation points, not directly evaluated.",
+    "Same bits correspond to different training steps, data exposure and LR schedule positions.",
+    "Seeds include1243 used in LR selection."
+  ],
+  "sources": [
+    {
+      "method": "DPAQ",
+      "seed": 1243,
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-ea7618d3f95f01",
+      "results_sha256": "d08d8711ae5d19e8ffe61af861524c36dd103f76be060473d1fad5db684f5fea",
+      "log_sha256": "ac1702468460b46bd3bf14b91007d2fe501f9f0ea86f5355131e9f973697e051",
+      "source_files": {
+        "comm_hooks/sparse_q4_hook.py": "2af802d1072b917f4d65997ebcf9738c9d40add80309b7b18b2f2c5c6c55500b",
+        "optimizer/muon.py": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "optimizer/muon_utils.py": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "c4/configs/llama_60m_table_iv.json": "fc15fdbddb80c161f2c26f7a1f088e8cbfb8b9f15fe541ecd4e16c85ad550305"
+      }
+    },
+    {
+      "method": "DPAQ",
+      "seed": 1244,
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-14de47c257ebfe",
+      "results_sha256": "06e10227c0d709f54c8751c1f2b283bf09a9035e5d6f2470b181451ac4de2317",
+      "log_sha256": "b145d8b7f7678c206d099b4b4dbc8ddbbf5972f33abc746f25835ea260643bdb",
+      "source_files": {
+        "comm_hooks/sparse_q4_hook.py": "2af802d1072b917f4d65997ebcf9738c9d40add80309b7b18b2f2c5c6c55500b",
+        "optimizer/muon.py": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "optimizer/muon_utils.py": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "c4/configs/llama_60m_table_iv.json": "fc15fdbddb80c161f2c26f7a1f088e8cbfb8b9f15fe541ecd4e16c85ad550305"
+      }
+    },
+    {
+      "method": "DPAQ",
+      "seed": 1245,
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-bcf7a2e58133cd",
+      "results_sha256": "5fb0b1d5d5b6637a4fbb9caae1145c5a5ab162798fce4d5c4cf0e0c87d55f3c1",
+      "log_sha256": "44645a8026c9a80f0c1b0898e2deaef53a26bf64e956144a376ac12f13a1e1b3",
+      "source_files": {
+        "comm_hooks/sparse_q4_hook.py": "2af802d1072b917f4d65997ebcf9738c9d40add80309b7b18b2f2c5c6c55500b",
+        "optimizer/muon.py": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "optimizer/muon_utils.py": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "c4/configs/llama_60m_table_iv.json": "fc15fdbddb80c161f2c26f7a1f088e8cbfb8b9f15fe541ecd4e16c85ad550305"
+      }
+    },
+    {
+      "method": "GreedyLoRE",
+      "seed": 1243,
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-7fbb31ccf20a55",
+      "results_sha256": "38eed4895a7ae7c900d7e08c68ad9741fef062329aa1faa53215634eee14ec50",
+      "log_sha256": "8438690360664b509e74f41403600ae06a9a3e2514c4239d15270e491b746e7c",
+      "source_files": {
+        "comm_hooks/subspace_hook.py": "076457f711edc59f702976a7c7835ce873381c3a615c0a5104e4e7f59040e613",
+        "optimizer/muon.py": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "optimizer/muon_utils.py": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "c4/configs/llama_60m_table_iv.json": "fc15fdbddb80c161f2c26f7a1f088e8cbfb8b9f15fe541ecd4e16c85ad550305"
+      }
+    },
+    {
+      "method": "GreedyLoRE",
+      "seed": 1244,
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-2d7f729a69625f",
+      "results_sha256": "d04651b5cb81082c97d76a771bee517d560718076cb939dba8b561a3a57304d2",
+      "log_sha256": "e3084a8429b99a011dc33b2c9db479cdbc951ad4721132bf0d0da476d55ee765",
+      "source_files": {
+        "comm_hooks/subspace_hook.py": "076457f711edc59f702976a7c7835ce873381c3a615c0a5104e4e7f59040e613",
+        "optimizer/muon.py": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "optimizer/muon_utils.py": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "c4/configs/llama_60m_table_iv.json": "fc15fdbddb80c161f2c26f7a1f088e8cbfb8b9f15fe541ecd4e16c85ad550305"
+      }
+    },
+    {
+      "method": "GreedyLoRE",
+      "seed": 1245,
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-8b08a23d33b0da",
+      "results_sha256": "c2aaadbee0d0b085b656a0b9c6933b2622ddce29b71563efdac27a0e3ee5ee5a",
+      "log_sha256": "97dbe49013bcd9b05cc57a864a1d6deccc5812499f96966a6342e882a35c0c21",
+      "source_files": {
+        "comm_hooks/subspace_hook.py": "076457f711edc59f702976a7c7835ce873381c3a615c0a5104e4e7f59040e613",
+        "optimizer/muon.py": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "optimizer/muon_utils.py": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "c4/configs/llama_60m_table_iv.json": "fc15fdbddb80c161f2c26f7a1f088e8cbfb8b9f15fe541ecd4e16c85ad550305"
+      }
+    }
+  ],
+  "communication_reference": "https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md"
+}
