@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "7550f58e3f3a176ef7461d9d4533368745828c93c96043c9b6eab5411dce17c0",
+  "recipe": "glue-stsb-search-5a9530d3",
+  "evaluation_split": "validation",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "eval_pearson": 0.9005898237228394,
+        "eval_spearmanr": 0.8976653571246829
+      },
+      "peak_memory_bytes": 3838310400,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "greedylore-engineer-streamfix-glue-r8-v1-s1243",
+      "method_id": "greedylore-engineer-streamfix-glue-r8-v1",
+      "seed": 1243,
+      "repetition": 1,
+      "source_commit": "8316c7eacc991173dee03f430ebec20efd99760b",
+      "process_status": "completed",
+      "total_wall_seconds": 610.1675303922966
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

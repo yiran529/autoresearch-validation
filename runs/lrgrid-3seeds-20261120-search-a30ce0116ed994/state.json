@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "jobs": {
+    "greedylore-engineer-streamfix-s1243": {
+      "status": "completed",
+      "started_at": 1795227765.352634,
+      "pid": 1736627,
+      "returncode": 0,
+      "elapsed_seconds": 1479.640392289497,
+      "validation": {
+        "status": "verified",
+        "errors": [],
+        "metrics": {
+          "final_eval_loss": 3.8882736416552426,
+          "final_eval_ppl": 48.82652164958721
+        },
+        "peak_memory_bytes": 8980441600,
+        "refresh_coverage": "not certified by generic binding evidence"
+      }
+    }
+  }
+}

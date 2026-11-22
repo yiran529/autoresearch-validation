@@ -1,0 +1,28 @@
+{
+  "epoch": 40,
+  "update_step": 14080,
+  "train_loss": 0.18544164441625277,
+  "train_accuracy": 95.80444444444444,
+  "validation_loss": 1.1628593397140503,
+  "validation_accuracy": 70.32,
+  "validation_samples": 5000,
+  "best_validation_accuracy": 70.48,
+  "best_epoch": 36,
+  "learning_rates": [
+    1.926666416795022e-07
+  ],
+  "ddp_dense_reference_bits": null,
+  "ddp_payload_bits": null,
+  "optimizer_collective_bits": 0,
+  "elapsed_seconds": 250.18545879703015,
+  "status": "completed",
+  "final_validation_accuracy": 70.32,
+  "final_validation_loss": 1.1628593397140503,
+  "ddp_payload_scope": "estimated per-rank collective inputs including warmup, SVD refresh and score probes; excludes network replication and DDP buffers",
+  "optimizer_payload_scope": "AdamW is local; no optimizer collectives",
+  "completed_steps": 14080,
+  "expected_steps": 14080,
+  "training_samples": 45000,
+  "evaluation_split": "validation",
+  "world_size": 4
+}

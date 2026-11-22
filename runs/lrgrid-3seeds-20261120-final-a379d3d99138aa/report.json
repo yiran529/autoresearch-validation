@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "626769726e73974274a482812e07c37ff21fd8bb90fafcd3056f9ad189c035c2",
+  "recipe": "glue-mrpc-final-5a9530d3",
+  "evaluation_split": "validation",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "eval_accuracy": 0.8970588235294118,
+        "eval_f1": 0.9252669039145908
+      },
+      "peak_memory_bytes": 3530850816,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "v5-n033-research-glue-v1-s1245",
+      "method_id": "v5-n033-research-glue-v1",
+      "seed": 1245,
+      "repetition": 1,
+      "source_commit": "2410afc4f56b989b4040e0b9930011dfbf428102",
+      "process_status": "completed",
+      "total_wall_seconds": 197.18839852511883
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "cpu_tests_passed": 102,
+  "failed": 0,
+  "review": "Approved by independent study_code_review, including concrete config and all three static/cache checks.",
+  "current_study": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-graph-20261122",
+  "original_study_status": "interrupted",
+  "optimized_method": "powersgd-r32-graph-v1",
+  "startup_status": "planned",
+  "evidence_limit": "Existing bounded execution-equivalence checks; actual optimized60M/130M continuation startup separately recorded."
+}

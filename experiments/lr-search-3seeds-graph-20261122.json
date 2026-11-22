@@ -1,0 +1,1165 @@
+{
+  "schema_version": 1,
+  "id": "lrgrid-3seeds-graph-20261122",
+  "search_seed": 1243,
+  "final_seeds": [
+    1243,
+    1244,
+    1245
+  ],
+  "execution": {
+    "python": "/home/wyr/greedy_lore/.venv/bin/python",
+    "timeout_seconds": 0,
+    "tracking": {
+      "mode": "disabled"
+    },
+    "environment": {
+      "OMP_NUM_THREADS": "4",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "0",
+      "NCCL_DEBUG": "WARN"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "glue-rte",
+      "recipe": {
+        "schema_version": 1,
+        "id": "glue-rte-roberta-adamw-5epochs-offline-v5",
+        "workload": "glue",
+        "world_size": 4,
+        "compression_start_step": 78,
+        "evaluation_split": "validation",
+        "required_paths": [
+          "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "/home/wyr/.cache/huggingface/datasets/glue"
+        ],
+        "args": {
+          "task_name": "rte",
+          "model_name_or_path": "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "local_glue_cache_root": "/home/wyr/.cache/huggingface/datasets/glue",
+          "max_length": 256,
+          "per_device_train_batch_size": 4,
+          "per_device_eval_batch_size": 8,
+          "num_train_epochs": 5,
+          "gradient_accumulation_steps": 1,
+          "optimizer": "adamw",
+          "learning_rate": 2e-05,
+          "weight_decay": 0.0,
+          "warmup_fraction": 0.1,
+          "report_to": "wandb",
+          "with_tracking": true,
+          "wandb_project": "GreedyLore-Validation",
+          "dtype": "float32",
+          "lr_scheduler_type": "cosine",
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "eps": 1e-08
+        },
+        "completion": {
+          "status": "completed",
+          "completed_epochs": 5,
+          "expected_epochs": 5
+        },
+        "metrics": [
+          "eval_accuracy"
+        ],
+        "notes": "Five epochs. Compression begins after floor(10% of updates), aligned with LR warmup. Other training settings inherited from SST-2."
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix-glue-r8-v1",
+        "greedylore-engineer-streamfix-glue-r16-v1",
+        "v5-n033-research-glue-v1",
+        "powersgd-paper-r8"
+      ],
+      "learning_rates": [
+        1e-05,
+        2e-05,
+        4e-05
+      ],
+      "lr_argument": "learning_rate",
+      "search_fraction": 1,
+      "direction": "max",
+      "score_metrics": [
+        "eval_accuracy"
+      ]
+    },
+    {
+      "id": "glue-mrpc",
+      "recipe": {
+        "schema_version": 1,
+        "id": "glue-mrpc-roberta-adamw-5epochs-offline-v5",
+        "workload": "glue",
+        "world_size": 4,
+        "compression_start_step": 115,
+        "evaluation_split": "validation",
+        "required_paths": [
+          "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "/home/wyr/.cache/huggingface/datasets/glue"
+        ],
+        "args": {
+          "task_name": "mrpc",
+          "model_name_or_path": "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "local_glue_cache_root": "/home/wyr/.cache/huggingface/datasets/glue",
+          "max_length": 256,
+          "per_device_train_batch_size": 4,
+          "per_device_eval_batch_size": 8,
+          "num_train_epochs": 5,
+          "gradient_accumulation_steps": 1,
+          "optimizer": "adamw",
+          "learning_rate": 2e-05,
+          "weight_decay": 0.0,
+          "warmup_fraction": 0.1,
+          "report_to": "wandb",
+          "with_tracking": true,
+          "wandb_project": "GreedyLore-Validation",
+          "dtype": "float32",
+          "lr_scheduler_type": "cosine",
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "eps": 1e-08
+        },
+        "completion": {
+          "status": "completed",
+          "completed_epochs": 5,
+          "expected_epochs": 5
+        },
+        "metrics": [
+          "eval_accuracy",
+          "eval_f1"
+        ],
+        "notes": "Five epochs. Compression begins after floor(10% of updates), aligned with LR warmup. Other training settings inherited from SST-2."
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix-glue-r8-v1",
+        "greedylore-engineer-streamfix-glue-r16-v1",
+        "v5-n033-research-glue-v1",
+        "powersgd-paper-r8"
+      ],
+      "learning_rates": [
+        1e-05,
+        2e-05,
+        4e-05
+      ],
+      "lr_argument": "learning_rate",
+      "search_fraction": 1,
+      "direction": "max",
+      "score_metrics": [
+        "eval_accuracy",
+        "eval_f1"
+      ]
+    },
+    {
+      "id": "glue-stsb",
+      "recipe": {
+        "schema_version": 1,
+        "id": "glue-stsb-roberta-adamw-5epochs-offline-v5",
+        "workload": "glue",
+        "world_size": 4,
+        "compression_start_step": 180,
+        "evaluation_split": "validation",
+        "required_paths": [
+          "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "/home/wyr/.cache/huggingface/datasets/glue"
+        ],
+        "args": {
+          "task_name": "stsb",
+          "model_name_or_path": "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "local_glue_cache_root": "/home/wyr/.cache/huggingface/datasets/glue",
+          "max_length": 256,
+          "per_device_train_batch_size": 4,
+          "per_device_eval_batch_size": 8,
+          "num_train_epochs": 5,
+          "gradient_accumulation_steps": 1,
+          "optimizer": "adamw",
+          "learning_rate": 2e-05,
+          "weight_decay": 0.0,
+          "warmup_fraction": 0.1,
+          "report_to": "wandb",
+          "with_tracking": true,
+          "wandb_project": "GreedyLore-Validation",
+          "dtype": "float32",
+          "lr_scheduler_type": "cosine",
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "eps": 1e-08
+        },
+        "completion": {
+          "status": "completed",
+          "completed_epochs": 5,
+          "expected_epochs": 5
+        },
+        "metrics": [
+          "eval_pearson",
+          "eval_spearmanr"
+        ],
+        "notes": "Five epochs. Compression begins after floor(10% of updates), aligned with LR warmup. Other training settings inherited from SST-2."
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix-glue-r8-v1",
+        "greedylore-engineer-streamfix-glue-r16-v1",
+        "v5-n033-research-glue-v1",
+        "powersgd-paper-r8"
+      ],
+      "learning_rates": [
+        1e-05,
+        2e-05,
+        4e-05
+      ],
+      "lr_argument": "learning_rate",
+      "search_fraction": 1,
+      "direction": "max",
+      "score_metrics": [
+        "eval_pearson",
+        "eval_spearmanr"
+      ]
+    },
+    {
+      "id": "glue-cola",
+      "recipe": {
+        "schema_version": 1,
+        "id": "glue-cola-roberta-adamw-5epochs-offline-v5",
+        "workload": "glue",
+        "world_size": 4,
+        "compression_start_step": 267,
+        "evaluation_split": "validation",
+        "required_paths": [
+          "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "/home/wyr/.cache/huggingface/datasets/glue"
+        ],
+        "args": {
+          "task_name": "cola",
+          "model_name_or_path": "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "local_glue_cache_root": "/home/wyr/.cache/huggingface/datasets/glue",
+          "max_length": 256,
+          "per_device_train_batch_size": 4,
+          "per_device_eval_batch_size": 8,
+          "num_train_epochs": 5,
+          "gradient_accumulation_steps": 1,
+          "optimizer": "adamw",
+          "learning_rate": 2e-05,
+          "weight_decay": 0.0,
+          "warmup_fraction": 0.1,
+          "report_to": "wandb",
+          "with_tracking": true,
+          "wandb_project": "GreedyLore-Validation",
+          "dtype": "float32",
+          "lr_scheduler_type": "cosine",
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "eps": 1e-08
+        },
+        "completion": {
+          "status": "completed",
+          "completed_epochs": 5,
+          "expected_epochs": 5
+        },
+        "metrics": [
+          "eval_matthews_correlation"
+        ],
+        "notes": "Five epochs. Compression begins after floor(10% of updates), aligned with LR warmup. Other training settings inherited from SST-2."
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix-glue-r8-v1",
+        "greedylore-engineer-streamfix-glue-r16-v1",
+        "v5-n033-research-glue-v1",
+        "powersgd-paper-r8"
+      ],
+      "learning_rates": [
+        1e-05,
+        2e-05,
+        4e-05
+      ],
+      "lr_argument": "learning_rate",
+      "search_fraction": 1,
+      "direction": "max",
+      "score_metrics": [
+        "eval_matthews_correlation"
+      ]
+    },
+    {
+      "id": "cifar10",
+      "recipe": {
+        "schema_version": 1,
+        "id": "powersgd-cifar10-full-v1",
+        "workload": "resnet",
+        "world_size": 4,
+        "compression_start_step": 500,
+        "evaluation_split": "test",
+        "required_paths": [
+          "/home/wyr/ARC-TopK-release/data/cifar-10-batches-py/data_batch_1",
+          "/home/wyr/ARC-TopK-release/data/cifar-10-batches-py/test_batch"
+        ],
+        "args": {
+          "dataset": "cifar10",
+          "data-dir": "/home/wyr/ARC-TopK-release/data",
+          "epochs": 40,
+          "batch-size": 32,
+          "workers": 2,
+          "lr": 0.005,
+          "weight-decay": 0.0005,
+          "optimizer": "adamw"
+        },
+        "completion": {
+          "status": "completed",
+          "epoch": 40,
+          "update_step": 15640,
+          "test_samples": 10000
+        },
+        "metrics": [
+          "final_test_accuracy",
+          "final_test_loss"
+        ],
+        "notes": "Appendix F CIFAR budget, LR, compression prefix and GreedyLoRE rank/gap. Historical scaffold AdamW/WD/FP32 and data transforms. CIFAR100 settings transferred to ResNet50.",
+        "model_architecture": "ResNet18",
+        "checkpoint_policy": "none",
+        "optimizer": {
+          "class": "torch.optim.AdamW",
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "decoupled_weight_decay": true
+        }
+      },
+      "methods": [
+        "dense",
+        "greedylore-streamfix-paper-cifar10-v1",
+        "v5-n033-research-resnet-v1",
+        "powersgd-paper-r64"
+      ],
+      "learning_rates": [
+        0.0025,
+        0.005,
+        0.01
+      ],
+      "lr_argument": "lr",
+      "search_fraction": 1,
+      "direction": "max",
+      "score_metrics": [
+        "final_validation_accuracy"
+      ],
+      "final_score_metrics": [
+        "final_test_accuracy"
+      ],
+      "validation_split": {
+        "fraction": 0.1,
+        "seed": 20261120
+      }
+    },
+    {
+      "id": "cifar100",
+      "recipe": {
+        "schema_version": 1,
+        "id": "powersgd-cifar100-full-v1",
+        "workload": "resnet",
+        "world_size": 4,
+        "compression_start_step": 4000,
+        "evaluation_split": "test",
+        "required_paths": [
+          "/home/wyr/ARC-TopK-release/data/cifar-100-python/train",
+          "/home/wyr/ARC-TopK-release/data/cifar-100-python/test",
+          "/home/wyr/ARC-TopK-release/data/cifar-100-python/meta"
+        ],
+        "args": {
+          "dataset": "cifar100",
+          "data-dir": "/home/wyr/ARC-TopK-release/data",
+          "epochs": 40,
+          "batch-size": 32,
+          "workers": 2,
+          "lr": 0.0005,
+          "weight-decay": 0.0005,
+          "optimizer": "adamw"
+        },
+        "completion": {
+          "status": "completed",
+          "epoch": 40,
+          "update_step": 15640,
+          "test_samples": 10000
+        },
+        "metrics": [
+          "final_test_accuracy",
+          "final_test_loss"
+        ],
+        "notes": "Appendix F CIFAR budget, LR, compression prefix and GreedyLoRE rank/gap. Historical scaffold AdamW/WD/FP32 and data transforms.",
+        "model_architecture": "ResNet18",
+        "checkpoint_policy": "none",
+        "optimizer": {
+          "class": "torch.optim.AdamW",
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "decoupled_weight_decay": true
+        }
+      },
+      "methods": [
+        "dense",
+        "greedylore-streamfix-paper-cifar100-v1",
+        "v5-n033-research-resnet-v1",
+        "powersgd-paper-r64"
+      ],
+      "learning_rates": [
+        0.00025,
+        0.0005,
+        0.001
+      ],
+      "lr_argument": "lr",
+      "search_fraction": 1,
+      "direction": "max",
+      "score_metrics": [
+        "final_validation_accuracy"
+      ],
+      "final_score_metrics": [
+        "final_test_accuracy"
+      ],
+      "validation_split": {
+        "fraction": 0.1,
+        "seed": 20261120
+      }
+    },
+    {
+      "id": "llama60m",
+      "recipe": {
+        "schema_version": 1,
+        "id": "llama60m-muon-lrsearch-v1",
+        "workload": "llama",
+        "world_size": 4,
+        "compression_start_step": 1000,
+        "evaluation_split": "validation",
+        "tokenizer_path": "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1",
+        "required_paths": [
+          "/home/wyr/greedy_lore/c4/c4_en",
+          "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1",
+          "c4/configs/llama_60m_table_iv.json"
+        ],
+        "args": {
+          "model_config": "c4/configs/llama_60m_table_iv.json",
+          "dataset_path": "/home/wyr/greedy_lore/c4/c4_en",
+          "max_length": 256,
+          "dtype": "bfloat16",
+          "num_training_steps": 8393,
+          "warmup_steps": 1000,
+          "activation_checkpointing": true,
+          "scheduler": "cosine",
+          "min_lr_ratio": 0.1,
+          "eval_every": 1000,
+          "save_every": 16786,
+          "total_batch_size": 512,
+          "batch_size": 128,
+          "gradient_accumulation": 1,
+          "workers": 4,
+          "optimizer": "muon",
+          "lr": 0.02,
+          "weight_decay": 0.0,
+          "muon_mu": 0.95,
+          "muon_epsilon": 1e-08,
+          "muon_scalar_lr": 0.001,
+          "muon_scalar_beta1": 0.9,
+          "muon_scalar_beta2": 0.999,
+          "muon_scalar_eps": 1e-08,
+          "muon_scalar_weight_decay": 0.0,
+          "muon_adjust_lr": "spectral_norm",
+          "grad_clipping": 1.0,
+          "repeat_training_data": true
+        },
+        "completion": {
+          "status": "completed",
+          "update_step": 8393,
+          "completed_steps": 8393,
+          "expected_steps": 8393
+        },
+        "metrics": [
+          "final_eval_loss",
+          "final_eval_ppl"
+        ],
+        "notes": "Muon LR grid study; 60M center .02 from /home/wyr/greedy_lore/c4/scripts/run_table_iv_60m_muon.bash; scalar LR fixed .001. Preserve full scheduler.",
+        "checkpoint_policy": "none"
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix",
+        "v5-n033-research",
+        "powersgd-r32-graph-v1"
+      ],
+      "learning_rates": [
+        0.01,
+        0.02,
+        0.04
+      ],
+      "lr_argument": "lr",
+      "search_fraction": 0.3,
+      "direction": "min",
+      "score_metrics": [
+        "final_eval_loss"
+      ]
+    },
+    {
+      "id": "llama130m",
+      "recipe": {
+        "schema_version": 1,
+        "id": "llama130m-muon-lrsearch-v1",
+        "workload": "llama",
+        "world_size": 4,
+        "compression_start_step": 1000,
+        "evaluation_split": "validation",
+        "tokenizer_path": "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1",
+        "required_paths": [
+          "/home/wyr/greedy_lore/c4/c4_en",
+          "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1",
+          "c4/configs/llama_130m.json"
+        ],
+        "args": {
+          "model_config": "c4/configs/llama_130m.json",
+          "dataset_path": "/home/wyr/greedy_lore/c4/c4_en",
+          "max_length": 256,
+          "dtype": "bfloat16",
+          "num_training_steps": 20000,
+          "warmup_steps": 2000,
+          "activation_checkpointing": true,
+          "scheduler": "cosine",
+          "min_lr_ratio": 0.1,
+          "eval_every": 1000,
+          "save_every": 40000,
+          "total_batch_size": 512,
+          "batch_size": 128,
+          "gradient_accumulation": 1,
+          "workers": 4,
+          "optimizer": "muon",
+          "lr": 0.01,
+          "weight_decay": 0.0,
+          "muon_mu": 0.95,
+          "muon_epsilon": 1e-08,
+          "muon_scalar_lr": 0.001,
+          "muon_scalar_beta1": 0.9,
+          "muon_scalar_beta2": 0.999,
+          "muon_scalar_eps": 1e-08,
+          "muon_scalar_weight_decay": 0.0,
+          "muon_adjust_lr": "spectral_norm",
+          "grad_clipping": 1.0,
+          "repeat_training_data": true
+        },
+        "completion": {
+          "status": "completed",
+          "update_step": 20000,
+          "completed_steps": 20000,
+          "expected_steps": 20000
+        },
+        "metrics": [
+          "final_eval_loss",
+          "final_eval_ppl"
+        ],
+        "notes": "Muon LR grid study; 60M center .02 from /home/wyr/greedy_lore/c4/scripts/run_table_iv_60m_muon.bash; scalar LR fixed .001. Preserve full scheduler.",
+        "checkpoint_policy": "none"
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix",
+        "v5-n033-research",
+        "powersgd-r32-graph-v1"
+      ],
+      "learning_rates": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "lr_argument": "lr",
+      "search_fraction": 0.3,
+      "direction": "min",
+      "score_metrics": [
+        "final_eval_loss"
+      ]
+    },
+    {
+      "id": "glue-sst2",
+      "recipe": {
+        "schema_version": 1,
+        "id": "glue-sst2-roberta-adamw-5epochs-offline-v5",
+        "workload": "glue",
+        "world_size": 4,
+        "compression_start_step": 1000,
+        "evaluation_split": "validation",
+        "required_paths": [
+          "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "/home/wyr/.cache/huggingface/datasets/glue"
+        ],
+        "args": {
+          "task_name": "sst2",
+          "model_name_or_path": "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "local_glue_cache_root": "/home/wyr/.cache/huggingface/datasets/glue",
+          "max_length": 256,
+          "per_device_train_batch_size": 4,
+          "per_device_eval_batch_size": 8,
+          "num_train_epochs": 5,
+          "gradient_accumulation_steps": 1,
+          "optimizer": "adamw",
+          "learning_rate": 2e-05,
+          "weight_decay": 0.0,
+          "warmup_fraction": 0.1,
+          "report_to": "wandb",
+          "with_tracking": true,
+          "wandb_project": "GreedyLore-Validation",
+          "dtype": "float32",
+          "lr_scheduler_type": "cosine",
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "eps": 1e-08
+        },
+        "completion": {
+          "status": "completed",
+          "completed_epochs": 5,
+          "expected_epochs": 5
+        },
+        "metrics": [
+          "eval_accuracy"
+        ],
+        "notes": "Fresh complete 5-epoch run, not a truncated 10-epoch schedule. Cosine horizon and warmup10% recomputed from full dataset at 5 epochs. Same frozen model/data/methods, AdamW2e-5, WD0, FP32, sequence256, batch4 per rank/global16 GA1, seed1243, compression1000. No model/optimizer checkpoint; W&B offline. All earlier 10-epoch attempts remain separate evidence. MNLI evaluation-only tail dedup and split reporting applied before freezing."
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix-glue-r8-v1",
+        "greedylore-engineer-streamfix-glue-r16-v1",
+        "v5-n033-research-glue-v1",
+        "powersgd-paper-r8"
+      ],
+      "learning_rates": [
+        1e-05,
+        2e-05,
+        4e-05
+      ],
+      "lr_argument": "learning_rate",
+      "search_fraction": 0.3,
+      "direction": "max",
+      "score_metrics": [
+        "eval_accuracy"
+      ]
+    },
+    {
+      "id": "glue-qnli",
+      "recipe": {
+        "schema_version": 1,
+        "id": "glue-qnli-roberta-adamw-5epochs-offline-v5",
+        "workload": "glue",
+        "world_size": 4,
+        "compression_start_step": 1000,
+        "evaluation_split": "validation",
+        "required_paths": [
+          "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "/home/wyr/.cache/huggingface/datasets/glue"
+        ],
+        "args": {
+          "task_name": "qnli",
+          "model_name_or_path": "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "local_glue_cache_root": "/home/wyr/.cache/huggingface/datasets/glue",
+          "max_length": 256,
+          "per_device_train_batch_size": 4,
+          "per_device_eval_batch_size": 8,
+          "num_train_epochs": 5,
+          "gradient_accumulation_steps": 1,
+          "optimizer": "adamw",
+          "learning_rate": 2e-05,
+          "weight_decay": 0.0,
+          "warmup_fraction": 0.1,
+          "report_to": "wandb",
+          "with_tracking": true,
+          "wandb_project": "GreedyLore-Validation",
+          "dtype": "float32",
+          "lr_scheduler_type": "cosine",
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "eps": 1e-08
+        },
+        "completion": {
+          "status": "completed",
+          "completed_epochs": 5,
+          "expected_epochs": 5
+        },
+        "metrics": [
+          "eval_accuracy"
+        ],
+        "notes": "Fresh complete 5-epoch run, not a truncated 10-epoch schedule. Cosine horizon and warmup10% recomputed from full dataset at 5 epochs. Same frozen model/data/methods, AdamW2e-5, WD0, FP32, sequence256, batch4 per rank/global16 GA1, seed1243, compression1000. No model/optimizer checkpoint; W&B offline. All earlier 10-epoch attempts remain separate evidence. MNLI evaluation-only tail dedup and split reporting applied before freezing."
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix-glue-r8-v1",
+        "greedylore-engineer-streamfix-glue-r16-v1",
+        "v5-n033-research-glue-v1",
+        "powersgd-paper-r8"
+      ],
+      "learning_rates": [
+        1e-05,
+        2e-05,
+        4e-05
+      ],
+      "lr_argument": "learning_rate",
+      "search_fraction": 0.3,
+      "direction": "max",
+      "score_metrics": [
+        "eval_accuracy"
+      ]
+    },
+    {
+      "id": "glue-qqp",
+      "recipe": {
+        "schema_version": 1,
+        "id": "glue-qqp-roberta-adamw-5epochs-offline-v5",
+        "workload": "glue",
+        "world_size": 4,
+        "compression_start_step": 1000,
+        "evaluation_split": "validation",
+        "required_paths": [
+          "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "/home/wyr/.cache/huggingface/datasets/glue"
+        ],
+        "args": {
+          "task_name": "qqp",
+          "model_name_or_path": "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "local_glue_cache_root": "/home/wyr/.cache/huggingface/datasets/glue",
+          "max_length": 256,
+          "per_device_train_batch_size": 4,
+          "per_device_eval_batch_size": 8,
+          "num_train_epochs": 5,
+          "gradient_accumulation_steps": 1,
+          "optimizer": "adamw",
+          "learning_rate": 2e-05,
+          "weight_decay": 0.0,
+          "warmup_fraction": 0.1,
+          "report_to": "wandb",
+          "with_tracking": true,
+          "wandb_project": "GreedyLore-Validation",
+          "dtype": "float32",
+          "lr_scheduler_type": "cosine",
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "eps": 1e-08
+        },
+        "completion": {
+          "status": "completed",
+          "completed_epochs": 5,
+          "expected_epochs": 5
+        },
+        "metrics": [
+          "eval_accuracy",
+          "eval_f1"
+        ],
+        "notes": "Fresh complete 5-epoch run, not a truncated 10-epoch schedule. Cosine horizon and warmup10% recomputed from full dataset at 5 epochs. Same frozen model/data/methods, AdamW2e-5, WD0, FP32, sequence256, batch4 per rank/global16 GA1, seed1243, compression1000. No model/optimizer checkpoint; W&B offline. All earlier 10-epoch attempts remain separate evidence. MNLI evaluation-only tail dedup and split reporting applied before freezing."
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix-glue-r8-v1",
+        "greedylore-engineer-streamfix-glue-r16-v1",
+        "v5-n033-research-glue-v1",
+        "powersgd-paper-r8"
+      ],
+      "learning_rates": [
+        1e-05,
+        2e-05,
+        4e-05
+      ],
+      "lr_argument": "learning_rate",
+      "search_fraction": 0.3,
+      "direction": "max",
+      "score_metrics": [
+        "eval_accuracy",
+        "eval_f1"
+      ]
+    },
+    {
+      "id": "glue-mnli",
+      "recipe": {
+        "schema_version": 1,
+        "id": "glue-mnli-roberta-adamw-5epochs-offline-v5",
+        "workload": "glue",
+        "world_size": 4,
+        "compression_start_step": 1000,
+        "evaluation_split": "validation",
+        "required_paths": [
+          "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "/home/wyr/.cache/huggingface/datasets/glue"
+        ],
+        "args": {
+          "task_name": "mnli",
+          "model_name_or_path": "/home/wyr/.cache/huggingface/hub/models--FacebookAI--roberta-base/snapshots/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+          "local_glue_cache_root": "/home/wyr/.cache/huggingface/datasets/glue",
+          "max_length": 256,
+          "per_device_train_batch_size": 4,
+          "per_device_eval_batch_size": 8,
+          "num_train_epochs": 5,
+          "gradient_accumulation_steps": 1,
+          "optimizer": "adamw",
+          "learning_rate": 2e-05,
+          "weight_decay": 0.0,
+          "warmup_fraction": 0.1,
+          "report_to": "wandb",
+          "with_tracking": true,
+          "wandb_project": "GreedyLore-Validation",
+          "dtype": "float32",
+          "lr_scheduler_type": "cosine",
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "eps": 1e-08
+        },
+        "completion": {
+          "status": "completed",
+          "completed_epochs": 5,
+          "expected_epochs": 5
+        },
+        "metrics": [
+          "eval_matched_accuracy",
+          "eval_mismatched_accuracy"
+        ],
+        "notes": "Fresh complete 5-epoch run, not a truncated 10-epoch schedule. Cosine horizon and warmup10% recomputed from full dataset at 5 epochs. Same frozen model/data/methods, AdamW2e-5, WD0, FP32, sequence256, batch4 per rank/global16 GA1, seed1243, compression1000. No model/optimizer checkpoint; W&B offline. All earlier 10-epoch attempts remain separate evidence. MNLI evaluation-only tail dedup and split reporting applied before freezing.",
+        "evaluation_protocol": "glue-deduplicated-v2"
+      },
+      "methods": [
+        "dense",
+        "greedylore-engineer-streamfix-glue-r8-v1",
+        "greedylore-engineer-streamfix-glue-r16-v1",
+        "v5-n033-research-glue-v1",
+        "powersgd-paper-r8"
+      ],
+      "learning_rates": [
+        1e-05,
+        2e-05,
+        4e-05
+      ],
+      "lr_argument": "learning_rate",
+      "search_fraction": 0.3,
+      "direction": "max",
+      "score_metrics": [
+        "eval_matched_accuracy",
+        "eval_mismatched_accuracy"
+      ]
+    }
+  ],
+  "method_labels": {
+    "dense": "Dense",
+    "greedylore-engineer-streamfix": "GreedyLoRE r32",
+    "v5-n033-research": "DPAQ",
+    "powersgd-paper-r32": "PowerSGD r32",
+    "greedylore-engineer-streamfix-glue-r8-v1": "GreedyLoRE r8",
+    "greedylore-engineer-streamfix-glue-r16-v1": "GreedyLoRE r16",
+    "v5-n033-research-glue-v1": "DPAQ",
+    "powersgd-paper-r8": "PowerSGD r8",
+    "greedylore-streamfix-paper-cifar10-v1": "GreedyLoRE r64",
+    "greedylore-streamfix-paper-cifar100-v1": "GreedyLoRE r64",
+    "v5-n033-research-resnet-v1": "DPAQ",
+    "powersgd-paper-r64": "PowerSGD r64",
+    "powersgd-r32-graph-v1": "PowerSGD r32"
+  },
+  "history": [
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/greedylore-streamfix-130m-full-20261025/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/greedylore-streamfix-60m-full-20261025/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/llama130m-muon-full-q0-20261025/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/llama130m-muon-full-q1-20261025/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/llama60m-full-q0-20261024/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/llama60m-full-q1-20261024/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-cifar10-r64-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-cifar100-r64-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-cola-r8-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-llama130m-r32-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-llama60m-r32-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-mnli-r8-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-mrpc-r8-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-qnli-r8-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-qqp-r8-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-rte-r8-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-sst2-r8-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-stsb-r8-20261109/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-60m-three-idle10m-20261107/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-final-four-130m-20261031-offline/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-four-130m-smoke-20261031/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-cola-5epochs-20261105/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-integration-smoke-20261104/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mnli-5epochs-20261105/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mnli-evaluation-smoke-20261105/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-mrpc-5epochs-20261105/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qnli-5epochs-20261105/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-qqp-5epochs-20261105/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-rte-5epochs-20261105/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-20261104/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-5epochs-20261105/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-sst2-lr2em5-20261104/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-glue-stsb-5epochs-20261105/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108/cases.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-b50c54095321bb/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-0548aca49658e7/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-55b363f5cc900a/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-0d4baa2339b4bf/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-0f0c6b7d43246d/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-1bd253e5993a3b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-bbc6578913df41/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-032e13a9050dde/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-af0f83c196cd3b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-389752dbb8c5f3/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-73a8449b671441/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-c410c9ded28425/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-37f12d1b939389/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-1707dc733f126a/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-6fdcbbcc31610f/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-9a32e460700371/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-2fd41e8ca811e0/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-f58ef75df7c64d/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-875b1d9fcb1a7b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-cc3b9c2748e47b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-1e512a81373330/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-75aa9bd7de1e48/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-35d4b084082a81/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-58fe3120518eab/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-127afea1a48eac/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-50dc4e83d6e024/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-e52dadf973c75a/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-ffff13e2aef153/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-f85eb52be242bb/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-97f35ff4bc6957/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-ca6b04d259c596/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-6d7ba3fc3945cc/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-6174cab911bdf4/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-a60d7fbf473f7b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-dbd7f65c555dbc/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-57a94e21db38de/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-38bf3311afff7e/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-5081c90b130b2c/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-d5380c8b0e9718/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-a379d3d99138aa/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-deba91646abafa/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-8a9188fd6c213d/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-6426ed7bb174c3/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-0c09c22a34e0da/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-ba91d4571ce551/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-ecc67511a97b20/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-3dcff6947f14fe/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-7f7af23879765a/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-c18562f33e84e4/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-77ebbaf5ed44c5/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-818b0362005641/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-1dce6cd09bad16/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-575f2e6f3d59e4/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-b186a414f63f66/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-9d50a9247a9d37/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-585d0901616159/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-525ee734556894/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-d820436547ee5b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-c661a57e39bdd5/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-0856627ad8d8b7/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-b6a975d70d8b56/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-c666c84fb8f48a/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-c232578ee7d847/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-04499ff564ce42/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-56b6de20455966/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-c600290ce3124d/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-2067288b52efa4/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-83804871f8d263/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-ed7a2d49526c41/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-14afdd13130393/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-408290db2bf689/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-94db23349ba103/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-dacdd6c2020001/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-80a21848b10242/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-9ba392f6bab761/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-3a6cbc257b3e22/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-faa07a01a8d9f1/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-8fa2f8a9d7ab2e/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-ec89654f20988b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-4c46ed885e48cb/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-7bc659e0b3737c/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-0b36b562bfeceb/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-4a19d1a2ee255b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-67b22b1c517da8/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-5228ee1fe02cd3/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-c6e3f5f384aa8d/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-b146d4935beee1/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-0b1817a5753d6e/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-23429313a5efe6/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-7815a10849c514/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-a4a842f1d52951/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-25583e91e7b012/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-f4d0e2a16650c8/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-f8a3ca76e0a308/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-56b608b24fef65/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-76307516350e38/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-0f2ff2f541c16c/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-1933303c6aeeb4/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-305676c96a4303/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-f34a5a988c1ee9/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-54270b075b9e91/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-15117c2dd698bb/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-e6db070e4fca8f/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-2fc35eb51ae34b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-8d1307fb4ce53d/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-62bede21430a84/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-24ce1fb5f29d01/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-37d7749d3d9324/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-3b41f2dc370585/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-8bf33af6828625/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-6da6c8395cb751/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-4ce17fba2f8891/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-c99d6730dff6d0/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-a099553faf44c4/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-1d11033a4369fb/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-498212f1553f6a/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-0edbc35072da8a/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-ce50e74c2cd0ce/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-a3bbc8a815dbf5/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-cf676ec4501c7f/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-cf89a60dc02ffd/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-46b062f9d9b414/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-0efa330f87e170/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-7037087e573f87/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-df96ef2f28abde/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-3eaee09cad8bbe/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-f72f6352a2bfe6/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-b81d7af8d480a0/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-12d3a055795f5c/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-25ff41f1527f29/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-5d83dd4e03d03b/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-6216c398a6efbb/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-ee61e93700c9d6/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-724a18d229e037/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-31222a44a50990/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-5df050307131d3/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-678a39a77732c9/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-ccc4270ee0eebf/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-548adef585fad6/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-3c094b8ea4c358/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-36eac6729b8c95/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-1957a5f5a0764e/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-7f7a86a7d5dc53/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-ddca1a833e2869/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-97178da6e9c14e/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-e19b187c5de13f/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-b38f04e3bebf02/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-6768a2cb42fe93/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-fb366b7d0055f6/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-d186e77e578f8f/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-031cd30e32ffed/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-0f3a9a54c1fccf/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-a30ce0116ed994/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-7fbb31ccf20a55/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-2d7f729a69625f/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-8b08a23d33b0da/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-7aa54cd59f4b32/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-205a68f14cad6c/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-c302be68f060f3/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-b5a473ec92ca51/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-ea7618d3f95f01/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-14de47c257ebfe/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-bcf7a2e58133cd/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-bcb55463cf06f2/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-251cca338a50b1/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-f0b002e01a2268/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-80f67667b64316/plan.json",
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-30abfdb3f2e91b/plan.json"
+  ],
+  "source_equivalences": [
+    {
+      "path": "glue/run_glue_no_trainer_HF.py",
+      "old_sha256": "87e2d3083e014c3dc3d22ef9dc1ccf3e97ea7543b3ea37296caebe66bd3bec8c",
+      "new_sha256": "a124abd787390c409c5fc50938723afa930c646a8c33537de9e248d509ce0f09",
+      "reason": "Reviewed evaluation-only tail changes: both splits retained; gather_for_metrics replaces equivalent final-batch slicing, no_grad preserved, no model/data/optimizer/training-loop changes."
+    },
+    {
+      "path": "glval/bridge.py",
+      "old_sha256": "ae4cb76732ae12df95b9b8178096e2a091f79ad55b1276319c99c0bd862de3a8",
+      "new_sha256": "3ed5c8d1d19131e6c87479135e295b6dcc716920c663921dc56708e6f7668177",
+      "reason": "Reviewed diff: completion_evidence alone adds optional prefix target and protocol metadata; all full-budget update/hook/training behavior remains identical."
+    },
+    {
+      "path": "glval/budgets.py",
+      "old_sha256": null,
+      "new_sha256": "c7ba269a2e5c0465103581d42bb4186ea531f84d208d1f7bf9198188f0d77800",
+      "reason": "New runtime helper module; full recipes without split/prefix do not call budget logic. Explicit MNLI evaluation uses equivalent prepared-loader deduplication."
+    },
+    {
+      "path": "pytorch-cifar/train_ddp.py",
+      "old_sha256": "28e6df2a661937c02633879a828834e31bb9938476fe35ad7e85767d37f67033",
+      "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+      "reason": "Reviewed full-train AST diff: AdamW literal betas/eps become CLI defaults .9/.999/1e-8 supplied identically; config/tracker metadata and completion assertions added; initialization, datasets, augmentations, updates and epoch cosine unchanged."
+    },
+    {
+      "path": "pytorch-cifar/train_ddp.py",
+      "old_sha256": "49fffdc2012e6712dbd5bc001647f7b8c3fb6aab35bca750de55d0727fe15804",
+      "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+      "reason": "Reviewed full-train AST diff: AdamW literal betas/eps become CLI defaults .9/.999/1e-8 supplied identically; config/tracker metadata and completion assertions added; initialization, datasets, augmentations, updates and epoch cosine unchanged."
+    },
+    {
+      "path": "pytorch-cifar/train_ddp.py",
+      "old_sha256": "5fa37880bdc66ddfaef29dfc5e685b535fa859b92393427ff6da705404d22910",
+      "new_sha256": "83e4a854a650f22fc684266bd0492d65f057e89ea028b0e64bf241f34e85d7d0",
+      "reason": "Reviewed full-train AST diff: AdamW literal betas/eps become CLI defaults .9/.999/1e-8 supplied identically; config/tracker metadata and completion assertions added; initialization, datasets, augmentations, updates and epoch cosine unchanged."
+    },
+    {
+      "path": "candidate_adapter.py",
+      "old_sha256": "edacfde7d50c947790158497bf9bf0251dce0efae47fb4ad581c070867827eff",
+      "new_sha256": "387e057f3ffa41717a9ad54a263848024eb372f65524bcb9cf483376dc107b62",
+      "reason": "Reviewed graph staging/replay wrapper for identical BF16 PowerSGD orthogonalization kernels. Only usable across the declared quality-only method pair; timing excluded."
+    }
+  ],
+  "minimum_free_bytes": 4294967296,
+  "selection_rules": {
+    "tie": "smaller_lr",
+    "boundary_extension": "one_factor_two_step",
+    "failed_infrastructure": "stop_without_selection",
+    "numerical_divergence": "record_invalid_candidate"
+  },
+  "excluded": [
+    "llama350m",
+    "timing"
+  ],
+  "limitations": [
+    "Single search seed participates in final 3seed aggregate.",
+    "30% prefix ranking is not a full-budget optimum guarantee.",
+    "CIFAR test already inspected historically; new holdout prevents further test-guided LR selection but cannot undo that history."
+  ],
+  "case_history_reviews": {
+    "/home/wyr/CORAL/validation/greedylore-validation/runs/campaign-resnet-paper-two-workloads-20261108/cases.json": {
+      "execution": {
+        "python": "/home/wyr/greedy_lore/.venv/bin/python",
+        "timeout_seconds": 0,
+        "tracking": {
+          "mode": "disabled"
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "NCCL_P2P_DISABLE": "1",
+          "NCCL_SHM_DISABLE": "0",
+          "NCCL_DEBUG": "WARN"
+        }
+      },
+      "reason": "Reviewed campaigns/resnet-paper-two-workloads-20261108/run.py: Python .venv, OMP4,NCCL_P2P_DISABLE1,SHM0,DEBUG WARN match; tracker differences affect bookkeeping only. Successful process.json and all raw evidence are revalidated."
+    }
+  },
+  "recipe_equivalences": [
+    {
+      "old_sha256": "4838f1d712e45fb112de66fd05cc745536604bb2ed237e14eaf40b089c08ab3d",
+      "new_sha256": "6f5892c9040fa65ce3063119c68243eabc90d7a316dac1c9645eb0b76a1dda64",
+      "reason": "MNLI old driver already retains both final splits and deduplicates mismatched tails; v2 is an explicit declaration of equivalent evaluation, reviewed by independent code reviewer."
+    }
+  ],
+  "continuation_of": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120",
+  "implementation_switch": "User requested optimized PowerSGD; original records preserved, incomplete seed restarts, quality-only proven execution equivalence.",
+  "quality_method_equivalences": [
+    {
+      "from_method": "powersgd-paper-r32",
+      "to_method": "powersgd-r32-graph-v1",
+      "from_method_hash": "f49c5764a385cf479ae42a33e7e70d6d8d2c785df2f3e297ec57560219fee124",
+      "to_method_hash": "9193590fc3f7ee73da33ad93887c8f5d3185e67f58f691c68d8268e26616f54a",
+      "workload": "llama",
+      "dtype": "bfloat16",
+      "quality_only": true,
+      "evidence_files": {
+        "/home/wyr/CORAL/validation/greedylore-validation/diagnostics/powersgd-speed-20261118/orthogonalize-check.json": "2d793b9abd7abb4a72bf8045babf804f56779dd7b4a541b10cc3063f6b284e18",
+        "/home/wyr/CORAL/validation/greedylore-validation/diagnostics/powersgd-speed-20261118/distributed-hook-check.json": "bdbdf2ceaf13425cb6a0e8d7398bb1feb6e6945836cb648efab6700ca237717a",
+        "/home/wyr/CORAL/validation/greedylore-validation/diagnostics/powersgd-speed-20261118/review.json": "d3778cda79089c4bee0c771ec3dd811bd7ceeb77d883e5687e9ec69e6ede80dd",
+        "/home/wyr/CORAL/validation/greedylore-validation/diagnostics/powersgd-speed-20261118/summary.json": "5709bea077517b4dddd824e999d26a5a7fe8f4bc8defe15d4f36b4caa114e220"
+      },
+      "reason": "Same pinned PowerSGD algorithm, rank32/EF14/warmstart/dense exclusions and original ATen orthogonalization operations. Existing component, four-rank synthetic hook gradient/P/Q/EF bit checks and bounded real-model paired losses match; current adapter SHA anchored by approved review. Reuse quality only, not original wall times; no claim of new full convergence validation."
+    }
+  ]
+}

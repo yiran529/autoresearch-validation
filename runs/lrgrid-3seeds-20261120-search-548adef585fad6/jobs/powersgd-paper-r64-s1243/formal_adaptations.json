@@ -1,0 +1,14 @@
+[
+  {
+    "file": "comm_hooks/powerSGD_hook.py",
+    "before": "961f08598f6123922a4f3d4ddbbb3ce1fee04faf381338e1b344d5435d0ae883",
+    "after": "ba49b4f33dcc921d634302f8817d570c8605dd44c8bd4b856a6a33536f83f857",
+    "reason": "Apply the adapter's named dense exclusions, as in the completed PowerSGD validation."
+  },
+  {
+    "file": "pytorch-cifar/train_ddp.py",
+    "before": "ac3a86253efe51d530b922206309f22ddd0c3b1b470ba71e81d09bda4a89562d",
+    "after": "288d268a2c5fc8494073e035096ab24d465a42168047bbbb1af1fe4725efbb6f",
+    "reason": "Explicit search budget, evaluation protocol, training holdout or common AdamW recipe bridge."
+  }
+]

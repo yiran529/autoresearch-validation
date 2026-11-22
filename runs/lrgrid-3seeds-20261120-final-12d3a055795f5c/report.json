@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "f305115c582215167faba5378c91cb8a339b82df313e88ef9574b8a372b8e6f3",
+  "recipe": "cifar100-final-cab597e0",
+  "evaluation_split": "test",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "final_test_accuracy": 72.47,
+        "final_test_loss": 1.1583780419826508
+      },
+      "peak_memory_bytes": 1848685568,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "greedylore-streamfix-paper-cifar100-v1-s1244",
+      "method_id": "greedylore-streamfix-paper-cifar100-v1",
+      "seed": 1244,
+      "repetition": 1,
+      "source_commit": "8316c7eacc991173dee03f430ebec20efd99760b",
+      "process_status": "completed",
+      "total_wall_seconds": 302.99105379823595
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

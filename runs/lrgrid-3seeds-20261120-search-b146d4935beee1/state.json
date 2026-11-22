@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "jobs": {
+    "powersgd-paper-r8-s1243": {
+      "status": "completed",
+      "started_at": 1795189141.7490206,
+      "pid": 1096842,
+      "returncode": 0,
+      "elapsed_seconds": 424.61409230157733,
+      "validation": {
+        "status": "verified",
+        "errors": [],
+        "metrics": {
+          "eval_matthews_correlation": 0.5726811598747922
+        },
+        "peak_memory_bytes": 3802974720,
+        "refresh_coverage": "not certified by generic binding evidence"
+      }
+    }
+  }
+}

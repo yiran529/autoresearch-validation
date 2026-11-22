@@ -75,6 +75,54 @@ def _execution_identity(execution):
     return {k: v for k, v in execution.items() if k != 'tracking' and k != 'timeout_seconds'}
 
 
+def validate_quality_equivalences(config):
+    """Validate reviewed PowerSGD execution-only aliases and freeze their evidence."""
+    evidence = {}
+    for item in config.get('quality_method_equivalences', []):
+        if (item.get('quality_only') is not True or item.get('workload') != 'llama'
+                or item.get('dtype') != 'bfloat16' or not item.get('reason') or not item.get('evidence_files')):
+            raise ValueError('Quality equivalence requires explicit BF16 Llama scope and reviewed evidence')
+        old_path = load_ref(item['from_method'], 'methods')
+        new_path = load_ref(item['to_method'], 'methods')
+        old, new = read_json(old_path), read_json(new_path)
+        if digest(old) != item['from_method_hash'] or digest(new) != item['to_method_hash']:
+            raise ValueError('Quality-equivalent method metadata changed')
+        expected = {**old['parameters'], 'orthogonalization_execution': 'cuda_graph_original_kernels'}
+        if (old['parameters'].get('compressor') != 'powersgd' or new['parameters'] != expected
+                or old['source_commit'] != new['source_commit']
+                or inventory(old_path.parent / old['source']) != inventory(new_path.parent / new['source'])):
+            raise ValueError('Only unchanged PowerSGD algorithms with graph-only execution may share quality metrics')
+        adapter_sha = new.get('implementation_provenance', {}).get('adapter_sha256')
+        if not adapter_sha or file_hash(new_path.parent / new['adapter']) != adapter_sha:
+            raise ValueError('Optimized adapter no longer matches its reviewed provenance')
+        bound_review = False
+        for raw, checksum in item['evidence_files'].items():
+            path = Path(raw).resolve()
+            if not path.is_relative_to(ROOT) or not path.is_file() or file_hash(path) != checksum:
+                raise ValueError('Quality equivalence evidence missing or modified')
+            evidence[str(path)] = checksum
+            record = read_json(path)
+            bound_review |= record.get('status') == 'approved' and record.get('adapter_sha256') == adapter_sha
+        if not bound_review:
+            raise ValueError('Quality evidence must include an approved review bound to the optimized adapter')
+    return evidence
+
+
+def quality_method_match(old, new, recipe, config):
+    """Directional quality reuse; never identify timing or arbitrary implementations."""
+    if old['method_id'] == new['method_id']:
+        return old.get('method_hash') == new.get('method_hash')
+    if (recipe.get('kind') == 'timing' or recipe.get('workload') != 'llama'
+            or recipe.get('args', {}).get('dtype') != 'bfloat16'):
+        return False
+    return any(item.get('quality_only') is True and item.get('reason') and item.get('evidence_files')
+               and item.get('workload') == 'llama' and item.get('dtype') == 'bfloat16'
+               and item.get('from_method') == old['method_id'] and item.get('to_method') == new['method_id']
+               and item.get('from_method_hash') == old.get('method_hash')
+               and item.get('to_method_hash') == new.get('method_hash')
+               for item in config.get('quality_method_equivalences', []))
+
+
 def _input_snapshot(config):
     paths = set()
     for benchmark in config['benchmarks']:
@@ -142,6 +190,7 @@ def _validate_config(config):
 def make_study(config_file):
     config = read_json(config_file)
     _validate_config(config)
+    quality_evidence = validate_quality_equivalences(config)
     inputs = _input_snapshot(config)
     target = new_run_directory(config['id'])
     method_files = {}
@@ -149,9 +198,14 @@ def make_study(config_file):
         for reference in b['methods']:
             path = load_ref(reference, 'methods')
             method_files[str(path.parent)] = inventory(path.parent)
+    for item in config.get('quality_method_equivalences', []):
+        for key in ('from_method', 'to_method'):
+            folder = load_ref(item[key], 'methods').parent
+            method_files[str(folder)] = inventory(folder)
     history = {str(Path(p).resolve()): file_hash(p) for p in config.get('history', [])}
     payload = {'schema_version': 1, 'config': config, 'scaffold_files': inventory(ROOT / 'glval'),
                'method_files': method_files, 'inputs': inputs, 'history_files': history,
+               'quality_equivalence_evidence': quality_evidence,
                'data_identity_scope': 'Paths, sizes and mtimes; SHA256 for files <=2MiB. Historical data bytes were not independently archived.'}
     payload['study_hash'] = digest(payload)
     target.mkdir(parents=True)
@@ -177,6 +231,9 @@ def verify_study(run):
     for path, checksum in payload['history_files'].items():
         if file_hash(path) != checksum:
             raise ValueError(f'Historical plan changed: {path}')
+    for path, checksum in payload.get('quality_equivalence_evidence', {}).items():
+        if file_hash(path) != checksum:
+            raise ValueError('Quality equivalence evidence changed')
     # Do not repeatedly hash large data. Immutable cache paths plus stat identity
     # are an explicit practical limit, not a claim of archived data-byte identity.
     for path, info in payload['inputs'].items():
@@ -252,7 +309,9 @@ def find_reuse(plan, job, history_paths, config):
         try:
             entries = _history_entries(path, config)
             for old, old_state in entries:
-                matches = [j for j in old['jobs'] if j['method_id'] == job['method_id'] and j['seed'] == job['seed']]
+                declared_pairs = {(e['from_method'], e['to_method']) for e in config.get('quality_method_equivalences', [])}
+                matches = [j for j in old['jobs'] if j['seed'] == job['seed'] and (
+                    j['method_id'] == job['method_id'] or (j['method_id'], job['method_id']) in declared_pairs)]
                 if not matches:
                     continue
                 reason = None
@@ -266,7 +325,7 @@ def find_reuse(plan, job, history_paths, config):
                     reason = 'execution environment differs'
                 for candidate in matches:
                     problem = reason
-                    if problem is None and candidate.get('method_hash') != job.get('method_hash'):
+                    if problem is None and not quality_method_match(candidate, job, plan['recipe'], config):
                         problem = 'method parameters/provenance identity differs'
                     if problem is None and not compatible_sources(source_identity(candidate), source_identity(job), config.get('source_equivalences', [])):
                         problem = 'actual frozen sources differ without reviewed equivalence'
@@ -302,6 +361,8 @@ def find_reuse(plan, job, history_paths, config):
                                 raise ValueError('Historical effective hook state differs from configured parameters')
                     result_path = path.parent / candidate['output'] / 'all_results.json'
                     return {'run': str(path.parent), 'job': candidate['id'], 'metrics': inspected['metrics'],
+                            'source_method_id': candidate['method_id'], 'target_method_id': job['method_id'],
+                            'quality_only_equivalence': candidate['method_id'] != job['method_id'],
                             'plan_sha256': file_hash(path), 'results_sha256': file_hash(result_path),
                             'data_identity_limit': 'Historical data-byte identity is inferred from unchanged local input paths and protocol, not archived hashes.'}, rejected
         except (ValueError, OSError, KeyError) as error:

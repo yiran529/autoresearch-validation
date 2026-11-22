@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "31a065b378348f697ddc5316dcf00700d4bf74a5a82553dd76e416bacac1a546",
+  "recipe": "llama60m-search-07e17407",
+  "evaluation_split": "validation",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "final_eval_loss": 3.7861055584651786,
+        "final_eval_ppl": 44.0843814885349
+      },
+      "peak_memory_bytes": 8671381504,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "dense-s1243",
+      "method_id": "dense",
+      "seed": 1243,
+      "repetition": 1,
+      "source_commit": "d2c38bc2062e06fdfd73185c508e7cc652933de6",
+      "process_status": "completed",
+      "total_wall_seconds": 1438.1512375036255
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

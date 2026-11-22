@@ -218,3 +218,18 @@ python3 -m glval study-run runs/lrgrid-3seeds-20261120 --gpus 4,5,6,7 --execute
 CIFAR搜索固定分层留出10%训练样本，搜索40epochs为14080步，最终全训练集40epochs为15640步。
 只在成功的新GLUE trial结束后移除其`tokenized-*.arrow`可重建缓存，保留所有核心指标和原始运行证据。
 历史数据没有完整字节归档；复用记录会明确本地路径、协议和输入身份的证据限制。
+
+### PowerSGD BF16 优化版切换（2026-11-22）
+
+用户要求后，Llama60M/130M 的 rank32 PowerSGD 使用 `powersgd-r32-graph-v1`；
+当前续接研究为 `runs/lrgrid-3seeds-graph-20261122`，原研究 `runs/lrgrid-3seeds-20261120` 保留中断记录。
+GLUE/CIFAR FP32 配置不变。新研究通过历史计划复用已完成的任务，未完成且无checkpoint的seed从头开始。
+
+执行实现之间仅允许经审阅的质量指标复用：显式方法metadata哈希、相同算法参数与源码、BF16 Llama范围，
+以及绑定当前adapter SHA的验证/批准记录均须冻结。原版耗时不作为优化版性能；复用记录保留来源方法ID。
+现有四卡位模式对照和有界真实模型配对测试支持执行语义等价，不代表新增完整收敛实验证据。
+
+```bash
+python3 -m glval study-status runs/lrgrid-3seeds-graph-20261122
+python3 -m glval study-report runs/lrgrid-3seeds-graph-20261122
+```

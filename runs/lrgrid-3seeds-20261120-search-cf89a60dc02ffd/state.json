@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "jobs": {
+    "dense-s1243": {
+      "status": "completed",
+      "started_at": 1795198512.5369349,
+      "pid": 1318348,
+      "returncode": 0,
+      "elapsed_seconds": 200.93070489540696,
+      "validation": {
+        "status": "verified",
+        "errors": [],
+        "metrics": {
+          "final_validation_accuracy": 71.42,
+          "final_validation_loss": 1.3849540746212006
+        },
+        "peak_memory_bytes": 1847583744,
+        "refresh_coverage": "not certified by generic binding evidence"
+      }
+    }
+  }
+}

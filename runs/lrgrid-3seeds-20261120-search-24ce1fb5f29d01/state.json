@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "jobs": {
+    "v5-n033-research-resnet-v1-s1243": {
+      "status": "completed",
+      "started_at": 1795194609.8721595,
+      "pid": 1224964,
+      "returncode": 0,
+      "elapsed_seconds": 217.11982646025717,
+      "validation": {
+        "status": "verified",
+        "errors": [],
+        "metrics": {
+          "final_validation_accuracy": 92.68,
+          "final_validation_loss": 0.35685949310660364
+        },
+        "peak_memory_bytes": 1848203264,
+        "refresh_coverage": "not certified by generic binding evidence"
+      }
+    }
+  }
+}

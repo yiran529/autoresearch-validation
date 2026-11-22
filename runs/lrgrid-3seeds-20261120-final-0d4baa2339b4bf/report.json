@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "plan_hash": "37d75a6ca0ab575e7cf1b02852c043ea64a8e6ea04394d7eabf60670356835f5",
+  "recipe": "glue-rte-final-5a9530d3",
+  "evaluation_split": "validation",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "eval_accuracy": 0.7472924187725631
+      },
+      "peak_memory_bytes": 3042447360,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "dense-s1244",
+      "method_id": "dense",
+      "seed": 1244,
+      "repetition": 1,
+      "source_commit": "d2c38bc2062e06fdfd73185c508e7cc652933de6",
+      "process_status": "completed",
+      "total_wall_seconds": 158.18887533713132
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

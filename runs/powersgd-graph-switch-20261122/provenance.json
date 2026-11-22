@@ -1,0 +1,37 @@
+{
+  "authorization": "User explicitly requested optimized version because original is too slow, 2026-11-22",
+  "old_study": "runs/lrgrid-3seeds-20261120",
+  "new_study_id": "lrgrid-3seeds-graph-20261122",
+  "method_replacement": {
+    "powersgd-paper-r32": "powersgd-r32-graph-v1"
+  },
+  "scope": "Only BF16 Llama60M/130M PowerSGD execution variant; other protocols unchanged.",
+  "active_before_switch": {
+    "benchmark": "llama60m",
+    "method": "powersgd-paper-r32",
+    "lr": 0.005,
+    "seed": 1244,
+    "phase": "final",
+    "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-b1742a2ddeaac2",
+    "job": "powersgd-paper-r32-s1244",
+    "recipe_hash": "ce69743801408e8e2f346bf9fe7b0a18b2500559bb4a36a5fb7709ca4507a1f0",
+    "status": "running",
+    "started_at": 1795303288.2571003
+  },
+  "checkpoint_policy": "none; interrupted seed restarts from initialization",
+  "evidence": {
+    "diagnostics/powersgd-speed-20261118/orthogonalize-check.json": "2d793b9abd7abb4a72bf8045babf804f56779dd7b4a541b10cc3063f6b284e18",
+    "diagnostics/powersgd-speed-20261118/distributed-hook-check.json": "bdbdf2ceaf13425cb6a0e8d7398bb1feb6e6945836cb648efab6700ca237717a",
+    "diagnostics/powersgd-speed-20261118/review.json": "d3778cda79089c4bee0c771ec3dd811bd7ceeb77d883e5687e9ec69e6ede80dd"
+  },
+  "old_study_status": "interrupted",
+  "existing_completed_trials": 168,
+  "quality_evidence": {
+    "/home/wyr/CORAL/validation/greedylore-validation/diagnostics/powersgd-speed-20261118/orthogonalize-check.json": "2d793b9abd7abb4a72bf8045babf804f56779dd7b4a541b10cc3063f6b284e18",
+    "/home/wyr/CORAL/validation/greedylore-validation/diagnostics/powersgd-speed-20261118/distributed-hook-check.json": "bdbdf2ceaf13425cb6a0e8d7398bb1feb6e6945836cb648efab6700ca237717a",
+    "/home/wyr/CORAL/validation/greedylore-validation/diagnostics/powersgd-speed-20261118/review.json": "d3778cda79089c4bee0c771ec3dd811bd7ceeb77d883e5687e9ec69e6ede80dd",
+    "/home/wyr/CORAL/validation/greedylore-validation/diagnostics/powersgd-speed-20261118/summary.json": "5709bea077517b4dddd824e999d26a5a7fe8f4bc8defe15d4f36b4caa114e220"
+  },
+  "branch_method": "powersgd-r32-graph-v1",
+  "new_config": "experiments/lr-search-3seeds-graph-20261122.json"
+}

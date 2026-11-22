@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "plan_hash": "aa3dbbe11eee70bbe96dfe02c7f24c14570c4aeb8386b561bb4dc238837e4eb9",
+  "recipe": "glue-rte-final-a9df8255",
+  "evaluation_split": "validation",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "eval_accuracy": 0.7833935018050542
+      },
+      "peak_memory_bytes": 3831321600,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "powersgd-paper-r8-s1245",
+      "method_id": "powersgd-paper-r8",
+      "seed": 1245,
+      "repetition": 1,
+      "source_commit": "d2c38bc2062e06fdfd73185c508e7cc652933de6",
+      "process_status": "completed",
+      "total_wall_seconds": 281.23845248203725
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

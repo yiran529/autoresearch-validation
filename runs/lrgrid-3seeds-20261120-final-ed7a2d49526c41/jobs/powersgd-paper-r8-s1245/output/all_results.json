@@ -1,0 +1,1 @@
+{"eval_pearson": 0.9053177237510681, "eval_spearmanr": 0.9025543569355691, "status": "completed", "evaluation_split": "validation", "world_size": 4, "completed_steps": 1800, "expected_steps": 1800, "completed_epochs": 5, "expected_epochs": 5, "peak_memory_bytes_rank0": 3814423552, "best_pearson": 0.9053177237510681, "best_spearmanr": 0.9028151720619477, "wandb_link": null}

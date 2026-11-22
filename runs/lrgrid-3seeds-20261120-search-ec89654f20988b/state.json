@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "jobs": {
+    "greedylore-engineer-streamfix-glue-r16-v1-s1243": {
+      "status": "completed",
+      "started_at": 1795186879.3288252,
+      "pid": 1069911,
+      "returncode": 0,
+      "elapsed_seconds": 296.06042449735105,
+      "validation": {
+        "status": "verified",
+        "errors": [],
+        "metrics": {
+          "eval_matthews_correlation": 0.6007221525351318
+        },
+        "peak_memory_bytes": 3820172288,
+        "refresh_coverage": "not certified by generic binding evidence"
+      }
+    }
+  }
+}

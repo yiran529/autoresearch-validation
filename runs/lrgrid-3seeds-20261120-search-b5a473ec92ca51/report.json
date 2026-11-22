@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "bcb31fc43ed384dbefc9c833fbe8f796b1d15be980214896f761d48e2a689bdc",
+  "recipe": "llama60m-search-07e17407",
+  "evaluation_split": "validation",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "final_eval_loss": 3.7936279057182594,
+        "final_eval_ppl": 44.41724992086622
+      },
+      "peak_memory_bytes": 8914111488,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "v5-n033-research-s1243",
+      "method_id": "v5-n033-research",
+      "seed": 1243,
+      "repetition": 1,
+      "source_commit": "2410afc4f56b989b4040e0b9930011dfbf428102",
+      "process_status": "completed",
+      "total_wall_seconds": 1442.0984222590923
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

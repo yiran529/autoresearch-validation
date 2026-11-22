@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "4bdfd899498ba652fe1aa3e5cda49ebcdbb52f0a110a452c435612c37067dc94",
+  "recipe": "llama60m-final-07e17407",
+  "evaluation_split": "validation",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "final_eval_loss": 3.522723203511618,
+        "final_eval_ppl": 33.87655572178308
+      },
+      "peak_memory_bytes": 8980441600,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "greedylore-engineer-streamfix-s1244",
+      "method_id": "greedylore-engineer-streamfix",
+      "seed": 1244,
+      "repetition": 1,
+      "source_commit": "8316c7eacc991173dee03f430ebec20efd99760b",
+      "process_status": "completed",
+      "total_wall_seconds": 4616.632075248286
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}
