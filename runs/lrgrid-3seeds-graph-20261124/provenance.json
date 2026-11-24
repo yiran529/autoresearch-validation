@@ -1,0 +1,18 @@
+{
+  "authorization": "User explicitly requested continuing despite low free disk: 别管这个，继续开始, 2026-11-24",
+  "predecessor": "runs/lrgrid-3seeds-graph-20261122",
+  "predecessor_status": "failed: Insufficient free disk for next trial",
+  "changes": {
+    "minimum_free_bytes": {
+      "from": 4294967296,
+      "to": 0
+    },
+    "added_completed_trial_histories": 19
+  },
+  "protocol_unchanged": true,
+  "existing_artifacts_unchanged": true,
+  "deleted_files": [],
+  "study_hash": "e3c377c2ba8825fb93242e0db985a3e0a7ba92d9eb7d739d5a29249a0ae7c305",
+  "gpu_selection": "4,5,6,7",
+  "entrypoint": "python3 -m glval study-run runs/lrgrid-3seeds-graph-20261124 --gpus 4,5,6,7 --execute"
+}
