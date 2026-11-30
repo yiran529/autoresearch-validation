@@ -104,13 +104,23 @@ def completion_evidence(local):
     recipe = read_json(Path(__file__).resolve().parents[1] / "recipe.json")
     result = {"status": "completed", "evaluation_split": recipe["evaluation_split"],
               "world_size": int(os.environ["WORLD_SIZE"])}
+    from .budgets import prefix_steps
+    fraction = recipe.get("search_budget", {}).get("fraction")
+    if recipe.get("evaluation_protocol"):
+        result["evaluation_protocol"] = recipe["evaluation_protocol"]
     if recipe["workload"] == "llama":
-        result.update(completed_steps=local["update_step"], expected_steps=args.num_training_steps)
+        target = prefix_steps(args.num_training_steps, fraction) if fraction is not None else args.num_training_steps
+        result.update(completed_steps=local["update_step"], expected_steps=target)
+        if fraction is not None:
+            result["scheduler_steps"] = args.num_training_steps
         if result["completed_steps"] != result["expected_steps"]:
             raise RuntimeError("Incomplete LLaMA training budget")
     else:
-        result.update(completed_steps=local["completed_steps"], expected_steps=args.max_train_steps,
+        target = prefix_steps(args.max_train_steps, fraction) if fraction is not None else args.max_train_steps
+        result.update(completed_steps=local["completed_steps"], expected_steps=target,
                       completed_epochs=local["epoch"] + 1, expected_epochs=args.num_train_epochs)
+        if fraction is not None:
+            result["scheduler_steps"] = args.max_train_steps
         if result["completed_steps"] != result["expected_steps"]:
             raise RuntimeError("Incomplete GLUE training budget")
     result["peak_memory_bytes_rank0"] = torch.cuda.max_memory_allocated()

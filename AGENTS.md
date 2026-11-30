@@ -11,6 +11,7 @@
 新建正式训练、算法对比和正式 timing，必须使用 `python3 -m glval plan EXPERIMENT.json`，
 随后通过 `glval preflight/status/run/probe/report` 操作生成的 run。默认位置是
 `runs/<experiment-id>/`；`plan --out` 也只能指定本项目 `runs/` 下尚不存在的目录。
+LR 搜索可使用统一 `glval study-plan CONFIG.json` / `study-run RUN --execute` 编排；每个 trial 仍必须由普通 plan/run 冻结并执行。
 不得另建 controller、调用底层 `build_runtime` 后自行执行训练，或绕过接口向其他位置写产物。
 接口缺少实验所需能力时，先扩展统一接口和 CPU 测试，再生成新计划；不得静默丢弃特殊设置。
 

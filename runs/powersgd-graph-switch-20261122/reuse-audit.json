@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "benchmark": "llama60m",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/gopt-check-llama60m-final-20261122",
+      "static": {
+        "status": "static_pass",
+        "missing_inputs": [],
+        "training_executed": false,
+        "gpu_preflight_executed": false,
+        "limitations": [
+          "No candidate module imported",
+          "Hook execution, refresh coverage and convergence unverified"
+        ]
+      },
+      "reuse": {
+        "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-final-30abfdb3f2e91b",
+        "job": "powersgd-paper-r32-s1243",
+        "metrics": {
+          "final_eval_loss": 3.498109553944412,
+          "final_eval_ppl": 33.05290811966142
+        },
+        "source_method_id": "powersgd-paper-r32",
+        "target_method_id": "powersgd-r32-graph-v1",
+        "quality_only_equivalence": true,
+        "plan_sha256": "3a4a5bc60e86d862931b1171659bf85096a8d798932d8ba0458b7868b250535d",
+        "results_sha256": "9ca92807f102f03b4df286363b2eb2f52b3d66bd1d09add2c42f84266c329d58",
+        "data_identity_limit": "Historical data-byte identity is inferred from unchanged local input paths and protocol, not archived hashes."
+      },
+      "rejected": [
+        {
+          "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-llama130m-r32-20261109",
+          "job": "powersgd-paper-r32-s1243",
+          "reason": "training/evaluation recipe or budget differs"
+        },
+        {
+          "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-llama60m-r32-20261109",
+          "job": "powersgd-paper-r32-s1243",
+          "reason": "training/evaluation recipe or budget differs"
+        },
+        {
+          "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-bcb55463cf06f2",
+          "job": "powersgd-paper-r32-s1243",
+          "reason": "training/evaluation recipe or budget differs"
+        },
+        {
+          "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-251cca338a50b1",
+          "job": "powersgd-paper-r32-s1243",
+          "reason": "training/evaluation recipe or budget differs"
+        },
+        {
+          "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-f0b002e01a2268",
+          "job": "powersgd-paper-r32-s1243",
+          "reason": "training/evaluation recipe or budget differs"
+        },
+        {
+          "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-80f67667b64316",
+          "job": "powersgd-paper-r32-s1243",
+          "reason": "training/evaluation recipe or budget differs"
+        }
+      ]
+    },
+    {
+      "benchmark": "llama60m",
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/gopt-check-llama60m-search-20261122",
+      "static": {
+        "status": "static_pass",
+        "missing_inputs": [],
+        "training_executed": false,
+        "gpu_preflight_executed": false,
+        "limitations": [
+          "No candidate module imported",
+          "Hook execution, refresh coverage and convergence unverified"
+        ]
+      },
+      "reuse": {
+        "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-bcb55463cf06f2",
+        "job": "powersgd-paper-r32-s1243",
+        "metrics": {
+          "final_eval_loss": 3.832605727651814,
+          "final_eval_ppl": 46.18272117781214
+        },
+        "source_method_id": "powersgd-paper-r32",
+        "target_method_id": "powersgd-r32-graph-v1",
+        "quality_only_equivalence": true,
+        "plan_sha256": "50838471cc0b4f389c20a2beaa37b278d964c2bec604dce6d9624484ecebc071",
+        "results_sha256": "94b0d3cf40eb24dbde05eb37970585587836c5deb036d26c19ba4226584f010a",
+        "data_identity_limit": "Historical data-byte identity is inferred from unchanged local input paths and protocol, not archived hashes."
+      },
+      "rejected": [
+        {
+          "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-llama130m-r32-20261109",
+          "job": "powersgd-paper-r32-s1243",
+          "reason": "training/evaluation recipe or budget differs"
+        },
+        {
+          "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-llama60m-r32-20261109",
+          "job": "powersgd-paper-r32-s1243",
+          "reason": "training/evaluation recipe or budget differs"
+        }
+      ]
+    },
+    {
+      "benchmark": "llama130m",
+      "phase": "final",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/gopt-check-llama130m-final-20261122",
+      "static": {
+        "status": "static_pass",
+        "missing_inputs": [],
+        "training_executed": false,
+        "gpu_preflight_executed": false,
+        "limitations": [
+          "No candidate module imported",
+          "Hook execution, refresh coverage and convergence unverified"
+        ]
+      },
+      "reuse": {
+        "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/powersgd-llama130m-r32-20261109",
+        "job": "powersgd-paper-r32-s1243",
+        "metrics": {
+          "final_eval_loss": 3.246052585010064,
+          "final_eval_ppl": 25.688735412315328
+        },
+        "source_method_id": "powersgd-paper-r32",
+        "target_method_id": "powersgd-r32-graph-v1",
+        "quality_only_equivalence": true,
+        "plan_sha256": "399623adf1878f55a304dd79ac48dced19b269c514d87bbcfb1c8bccbc6c3b3e",
+        "results_sha256": "b83ec3afe711cfd55498d22b32cc9710c6511b25158f819ff205589cfaab484c",
+        "data_identity_limit": "Historical data-byte identity is inferred from unchanged local input paths and protocol, not archived hashes."
+      },
+      "rejected": []
+    }
+  ]
+}

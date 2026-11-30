@@ -1,0 +1,10 @@
+{
+  "status": "running",
+  "jobs": {
+    "powersgd-r32-graph-v1-s1244": {
+      "status": "running",
+      "started_at": 1795317694.3762238,
+      "pid": 2973782
+    }
+  }
+}

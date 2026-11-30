@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "jobs": {
+    "greedylore-streamfix-paper-cifar100-v1-s1243": {
+      "status": "completed",
+      "started_at": 1795199976.8867066,
+      "pid": 1359182,
+      "returncode": 0,
+      "elapsed_seconds": 262.1378646409139,
+      "validation": {
+        "status": "verified",
+        "errors": [],
+        "metrics": {
+          "final_validation_accuracy": 70.32,
+          "final_validation_loss": 1.1628593397140503
+        },
+        "peak_memory_bytes": 1847583744,
+        "refresh_coverage": "not certified by generic binding evidence"
+      }
+    }
+  }
+}

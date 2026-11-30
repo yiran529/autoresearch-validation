@@ -1,0 +1,8 @@
+[
+  {
+    "file": "glue/run_glue_no_trainer_HF.py",
+    "before": "713635ecf1d0b31960db6c658cdb757ab1291d2b2fa1bfd8f40b4072ed2f945d",
+    "after": "5a785ee7cd71f3657f7e5594a76d2e8fcec74b6d0defdde2482a1f1ecb1e19a1",
+    "reason": "Explicit search budget, evaluation protocol, training holdout or common AdamW recipe bridge."
+  }
+]

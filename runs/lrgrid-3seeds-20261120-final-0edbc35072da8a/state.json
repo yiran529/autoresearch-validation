@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "jobs": {
+    "powersgd-paper-r64-s1244": {
+      "status": "completed",
+      "started_at": 1795197396.0192769,
+      "pid": 1291652,
+      "returncode": 0,
+      "elapsed_seconds": 352.267641318962,
+      "validation": {
+        "status": "verified",
+        "errors": [],
+        "metrics": {
+          "final_test_accuracy": 92.91,
+          "final_test_loss": 0.3545016922056675
+        },
+        "peak_memory_bytes": 1847423488,
+        "refresh_coverage": "not certified by generic binding evidence"
+      }
+    }
+  }
+}

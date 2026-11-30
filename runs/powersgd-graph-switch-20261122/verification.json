@@ -1,0 +1,56 @@
+{
+  "cpu_tests_passed": 102,
+  "failed": 0,
+  "review": "Approved by independent study_code_review, including concrete config and all three static/cache checks.",
+  "current_study": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-graph-20261122",
+  "original_study_status": "interrupted",
+  "optimized_method": "powersgd-r32-graph-v1",
+  "startup_status": "actual_training_started",
+  "evidence_limit": "Existing bounded execution-equivalence checks; actual optimized60M/130M continuation startup separately recorded.",
+  "new_study_hash": "77dc3c145c38bdc0775354ec54115bad8dc3fa522d93f411b1a5ecf0a5301b60",
+  "imported_quality_trials": 210,
+  "active_trial": {
+    "benchmark": "llama60m",
+    "method": "powersgd-r32-graph-v1",
+    "lr": 0.005,
+    "seed": 1244,
+    "phase": "final",
+    "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-graph-20261122-final-ac1fc29261b1f8",
+    "job": "powersgd-r32-graph-v1-s1244",
+    "recipe_hash": "ce69743801408e8e2f346bf9fe7b0a18b2500559bb4a36a5fb7709ca4507a1f0",
+    "status": "running",
+    "started_at": 1795317694.0094016
+  },
+  "limitation": "Configured optimized adapter; startup may still be in shared1000-step Dense prefix. No new speedup claim.",
+  "last_observed_update": 1,
+  "rank_bindings": [
+    {
+      "rank": 0,
+      "path": "runs/lrgrid-3seeds-graph-20261122-final-ac1fc29261b1f8/jobs/powersgd-r32-graph-v1-s1244/output/binding-rank-0.json",
+      "sha256": "8db941cb8900ab0d0d9342246444c54104e48595ba657a5ac90e0a85fd3475d8",
+      "method_id": "powersgd-r32-graph-v1"
+    },
+    {
+      "rank": 1,
+      "path": "runs/lrgrid-3seeds-graph-20261122-final-ac1fc29261b1f8/jobs/powersgd-r32-graph-v1-s1244/output/binding-rank-1.json",
+      "sha256": "9daebf16b29239780d5fe4cf78797f636b6d75a7b5aeef4c7ca84dc9e421005e",
+      "method_id": "powersgd-r32-graph-v1"
+    },
+    {
+      "rank": 2,
+      "path": "runs/lrgrid-3seeds-graph-20261122-final-ac1fc29261b1f8/jobs/powersgd-r32-graph-v1-s1244/output/binding-rank-2.json",
+      "sha256": "037605f7280e428d26db2b5bb7c4a2dba89a233f42c758a33e8a04ed7e1b59c4",
+      "method_id": "powersgd-r32-graph-v1"
+    },
+    {
+      "rank": 3,
+      "path": "runs/lrgrid-3seeds-graph-20261122-final-ac1fc29261b1f8/jobs/powersgd-r32-graph-v1-s1244/output/binding-rank-3.json",
+      "sha256": "5e2e2fb1966d89b14a6200399229f7c72fd4590e9437c008de25047cf7442f73",
+      "method_id": "powersgd-r32-graph-v1"
+    }
+  ],
+  "completed_cells_imported": 31,
+  "quality_trials_reused": 210,
+  "source_commit": "f458f0b",
+  "graph_compression_phase_observed": false
+}

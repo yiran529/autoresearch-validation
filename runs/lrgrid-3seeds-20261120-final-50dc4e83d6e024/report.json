@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "5765e6f7fb81327a38e7552e531aa4cdda3c4d6ddd4a901667efa5994a043904",
+  "recipe": "glue-mrpc-final-a9df8255",
+  "evaluation_split": "validation",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "eval_accuracy": 0.8848039215686274,
+        "eval_f1": 0.9185441941074524
+      },
+      "peak_memory_bytes": 3029229568,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "dense-s1245",
+      "method_id": "dense",
+      "seed": 1245,
+      "repetition": 1,
+      "source_commit": "d2c38bc2062e06fdfd73185c508e7cc652933de6",
+      "process_status": "completed",
+      "total_wall_seconds": 189.56693123281002
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

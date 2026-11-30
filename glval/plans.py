@@ -7,6 +7,7 @@ import uuid
 from pathlib import Path
 
 from .build import adapt_formal_runtime, build_runtime
+from .budgets import prefix_steps, validate_search_recipe
 from .artifacts import new_run_directory, run_directory
 from .common import ROOT, VENDOR, digest, file_hash, identifier, inside, inventory, load_ref, read_json, write_json
 
@@ -24,7 +25,7 @@ def validate_recipe(recipe):
     if not isinstance(args, dict):
         raise ValueError("Recipe args must be an object")
     # Prevent a full recipe from silently becoming early stopping / a smoke test.
-    forbidden = {"stop_after_steps", "max_train_tokens", "continue_from", "resume_from_checkpoint",
+    forbidden = {"stop_after_steps", "stop-after-steps", "max_train_tokens", "continue_from", "resume_from_checkpoint",
                  "smoke-steps", "smoke_steps", "single_gpu", "output_dir", "output-dir", "save_dir",
                  "seed", "compressor", "compress_rank", "update_proj_gap", "start_compress_iter",
                  "start-compress-iter", "dry-run", "trust_remote_code", "push_to_hub"}
@@ -58,6 +59,7 @@ def validate_recipe(recipe):
         raise ValueError("Invalid shared compression activation step")
     if not recipe.get("completion") or not recipe.get("required_paths"):
         raise ValueError("Recipe must define completion criteria and required paths")
+    validate_search_recipe(recipe)
     policy = recipe.get("checkpoint_policy", "none")
     if isinstance(policy, dict):
         destination = Path(policy.get("root", "checkpoints"))
@@ -70,9 +72,18 @@ def validate_recipe(recipe):
 
 
 def driver_args(recipe, output, seed, method=None):
+    if {"stop_after_steps", "stop-after-steps"}.intersection(recipe["args"]):
+        raise ValueError("Reserved recipe arguments: stop_after_steps")
     args = dict(recipe["args"])
+    if recipe["workload"] == "llama" and recipe.get("search_budget"):
+        args["stop_after_steps"] = prefix_steps(args["num_training_steps"], recipe["search_budget"]["fraction"])
     if recipe["workload"] == "resnet":
         args.update({"output-dir": str(output), "seed": seed, "compressor": "none", "wandb-mode": "disabled"})
+        if recipe.get("validation_split") or args.get("optimizer") == "adamw":
+            args["start-compress-iter"] = recipe["compression_start_step"]
+        if args.get("optimizer") == "adamw":
+            for key, value in (("beta1", .9), ("beta2", .999), ("eps", 1e-8)):
+                args.setdefault(key, value)
     else:
         args.update(output_dir=str(output), seed=seed, compressor="none")
         if method:

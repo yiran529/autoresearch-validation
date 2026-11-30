@@ -261,3 +261,12 @@ __pycache__/
 /diagnostics/head-emb-timing-20261026/cpu-checks-final.log
 /diagnostics/head-emb-timing-20261026/controller.log
 /diagnostics/head-emb-timing-20261026/hardware.json
+
+# Frozen LR study definitions, selection and reuse audit.
+/.superpowers/
+!/runs/*/study.json
+!/runs/*/inputs/*/recipe.json
+!/runs/*/inputs/*/experiment.json
+!/runs/*/reuse-audit.json
+!/runs/*/prior-artifacts.json
+!/runs/*/reuse-check.json

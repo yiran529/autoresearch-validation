@@ -1,0 +1,12 @@
+{
+  "status": "interrupted",
+  "jobs": {
+    "powersgd-paper-r32-s1244": {
+      "status": "interrupted",
+      "started_at": 1795303288.6336029,
+      "pid": 2828033,
+      "error": "",
+      "elapsed_seconds": 13853.632153334096
+    }
+  }
+}

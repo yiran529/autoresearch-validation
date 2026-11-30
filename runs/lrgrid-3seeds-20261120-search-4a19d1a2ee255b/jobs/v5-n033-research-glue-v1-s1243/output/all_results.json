@@ -1,0 +1,1 @@
+{"eval_matthews_correlation": 0.6006378318734895, "status": "completed", "evaluation_split": "validation", "world_size": 4, "completed_steps": 2675, "expected_steps": 2675, "completed_epochs": 5, "expected_epochs": 5, "peak_memory_bytes_rank0": 3514183680, "best_matthews_correlation": 0.6182197264087645, "wandb_link": null}

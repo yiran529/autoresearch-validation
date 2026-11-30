@@ -1,0 +1,87 @@
+{
+  "cpu_tests_passed": 97,
+  "independent_review": "approved",
+  "launch_status": "running",
+  "source_commits": [
+    "bd52a14",
+    "6f8cd42"
+  ],
+  "tmux_session": "glval-lrgrid-20261120",
+  "gpu_selection": "4,5,6,7",
+  "first_trial": {
+    "benchmark": "glue-rte",
+    "method": "dense",
+    "lr": 1e-05,
+    "seed": 1243,
+    "phase": "search",
+    "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-b50c54095321bb",
+    "job": "dense-s1243",
+    "recipe_hash": "5f45d8e4ed4630100eb010aa19ed1236433f68f6d3191c398a1c33a659e14a12",
+    "status": "running",
+    "started_at": 1795159061.6619802
+  },
+  "scope": "Startup evidence only, not experiment completion.",
+  "startup": {
+    "first_trial": {
+      "benchmark": "glue-rte",
+      "method": "dense",
+      "lr": 1e-05,
+      "seed": 1243,
+      "phase": "search",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120-search-b50c54095321bb",
+      "job": "dense-s1243",
+      "recipe_hash": "5f45d8e4ed4630100eb010aa19ed1236433f68f6d3191c398a1c33a659e14a12",
+      "status": "running",
+      "started_at": 1795159061.6619802
+    },
+    "last_observed_update": 380,
+    "expected_updates": 780,
+    "rank_bindings": [
+      {
+        "file": "runs/lrgrid-3seeds-20261120-search-b50c54095321bb/jobs/dense-s1243/output/binding-rank-0.json",
+        "sha256": "500a15852b7516351ba5d96bc9ebf99053936d36d7f2b6f509882027a857f57f",
+        "rank": 0,
+        "method_id": "dense",
+        "hook_registrations": 1,
+        "parameters": {
+          "compressor": "none",
+          "start_compress_iter": 78
+        }
+      },
+      {
+        "file": "runs/lrgrid-3seeds-20261120-search-b50c54095321bb/jobs/dense-s1243/output/binding-rank-1.json",
+        "sha256": "7eddade15afd3a3c60ecf08606dc2a5c94a43e49e6b128972d1761bc481cc4ab",
+        "rank": 1,
+        "method_id": "dense",
+        "hook_registrations": 1,
+        "parameters": {
+          "compressor": "none",
+          "start_compress_iter": 78
+        }
+      },
+      {
+        "file": "runs/lrgrid-3seeds-20261120-search-b50c54095321bb/jobs/dense-s1243/output/binding-rank-2.json",
+        "sha256": "fc6f74246601453d58c8987b83771b0a837cdbfe75d29a3ac4f3313206fb3799",
+        "rank": 2,
+        "method_id": "dense",
+        "hook_registrations": 1,
+        "parameters": {
+          "compressor": "none",
+          "start_compress_iter": 78
+        }
+      },
+      {
+        "file": "runs/lrgrid-3seeds-20261120-search-b50c54095321bb/jobs/dense-s1243/output/binding-rank-3.json",
+        "sha256": "b5339e2b9dc943996c05c943597fc419f71fa3fa21bb76ff50ab4e6ac67a5e52",
+        "rank": 3,
+        "method_id": "dense",
+        "hook_registrations": 1,
+        "parameters": {
+          "compressor": "none",
+          "start_compress_iter": 78
+        }
+      }
+    ],
+    "scope": "Observed actual four-GPU GLUE training; full study and prefix/CIFAR GPU behavior are not yet completed."
+  }
+}

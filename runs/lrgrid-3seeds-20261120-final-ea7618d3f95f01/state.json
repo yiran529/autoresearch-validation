@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "jobs": {
+    "v5-n033-research-s1243": {
+      "status": "completed",
+      "started_at": 1795249458.0449688,
+      "pid": 2158959,
+      "returncode": 0,
+      "elapsed_seconds": 4435.963635955006,
+      "validation": {
+        "status": "verified",
+        "errors": [],
+        "metrics": {
+          "final_eval_loss": 3.476813489461912,
+          "final_eval_ppl": 32.356453450068976
+        },
+        "peak_memory_bytes": 8914111488,
+        "refresh_coverage": "not certified by generic binding evidence"
+      }
+    }
+  }
+}

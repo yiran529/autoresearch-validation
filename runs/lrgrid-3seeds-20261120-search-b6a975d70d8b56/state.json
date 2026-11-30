@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "jobs": {
+    "v5-n033-research-glue-v1-s1243": {
+      "status": "completed",
+      "started_at": 1795178820.6708324,
+      "pid": 985356,
+      "returncode": 0,
+      "elapsed_seconds": 277.44530301354825,
+      "validation": {
+        "status": "verified",
+        "errors": [],
+        "metrics": {
+          "eval_pearson": 0.9082260131835938,
+          "eval_spearmanr": 0.9058766937449689
+        },
+        "peak_memory_bytes": 3525863936,
+        "refresh_coverage": "not certified by generic binding evidence"
+      }
+    }
+  }
+}

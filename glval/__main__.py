@@ -29,6 +29,14 @@ def main():
     commands.add_parser("artifacts", help="Read saved PPL/time from a run or historical archive; no writes").add_argument("run")
     for name in ("preflight", "status", "report"):
         commands.add_parser(name).add_argument("run")
+    study_plan = commands.add_parser("study-plan", help="Freeze an LR search and three-seed study; no training")
+    study_plan.add_argument("config")
+    for name in ("study-status", "study-report"):
+        commands.add_parser(name).add_argument("run")
+    study_run = commands.add_parser("study-run", help="Execute a frozen study using ordinary glval plans")
+    study_run.add_argument("run")
+    study_run.add_argument("--gpus", required=True)
+    study_run.add_argument("--execute", action="store_true")
     run = commands.add_parser("run", help="Explicit long-training entrypoint; use tmux")
     run.add_argument("run")
     run.add_argument("--gpus", required=True)
@@ -49,6 +57,17 @@ def main():
                       "note": "Adapter syntax and provenance checked; no runtime or semantic equivalence certification"}
         elif args.command == "plan":
             result = {"run": str(make_plan(args.experiment, args.out)), "status": "planned", "training_executed": False}
+        elif args.command == "study-plan":
+            from .study import make_study
+            result = make_study(args.config)
+        elif args.command == "study-status":
+            result = read_json(run_directory(args.run) / "state.json")
+        elif args.command == "study-report":
+            from .study import study_report
+            result = study_report(args.run)
+        elif args.command == "study-run":
+            from .study import run_study
+            result = run_study(args.run, args.gpus, args.execute)
         elif args.command == "migrate-campaigns":
             from .migration import migrate_campaigns
             result = migrate_campaigns(args.apply)

@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "1b285cfa7e6611f1b5731ed22b7f4f6b098794c64bdfe80ccaa3787f5c39aaed",
+  "recipe": "cifar10-final-312b95ee",
+  "evaluation_split": "test",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "final_test_accuracy": 92.59,
+        "final_test_loss": 0.3504584253579378
+      },
+      "peak_memory_bytes": 1847423488,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "powersgd-paper-r64-s1245",
+      "method_id": "powersgd-paper-r64",
+      "seed": 1245,
+      "repetition": 1,
+      "source_commit": "d2c38bc2062e06fdfd73185c508e7cc652933de6",
+      "process_status": "completed",
+      "total_wall_seconds": 357.0796560961753
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

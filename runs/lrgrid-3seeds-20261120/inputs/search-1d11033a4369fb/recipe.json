@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "cifar10-search-a7e46abf",
+  "workload": "resnet",
+  "world_size": 4,
+  "compression_start_step": 500,
+  "evaluation_split": "validation",
+  "required_paths": [
+    "/home/wyr/ARC-TopK-release/data/cifar-10-batches-py/data_batch_1",
+    "/home/wyr/ARC-TopK-release/data/cifar-10-batches-py/test_batch"
+  ],
+  "args": {
+    "dataset": "cifar10",
+    "data-dir": "/home/wyr/ARC-TopK-release/data",
+    "epochs": 40,
+    "batch-size": 32,
+    "workers": 2,
+    "lr": 0.02,
+    "weight-decay": 0.0005,
+    "optimizer": "adamw"
+  },
+  "completion": {
+    "status": "completed",
+    "epoch": 40,
+    "update_step": 14080,
+    "validation_samples": 5000
+  },
+  "metrics": [
+    "final_validation_accuracy",
+    "final_validation_loss"
+  ],
+  "notes": "Appendix F CIFAR budget, LR, compression prefix and GreedyLoRE rank/gap. Historical scaffold AdamW/WD/FP32 and data transforms. CIFAR100 settings transferred to ResNet50.",
+  "model_architecture": "ResNet18",
+  "checkpoint_policy": "none",
+  "optimizer": {
+    "class": "torch.optim.AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "decoupled_weight_decay": true
+  },
+  "validation_split": {
+    "fraction": 0.1,
+    "seed": 20261120
+  }
+}

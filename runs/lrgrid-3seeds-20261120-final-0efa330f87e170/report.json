@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "4b0010c1d50f68d034d47c3a9e4dc706fbdc1eea35e721236bdb953d7a3c5ccb",
+  "recipe": "cifar100-final-2a649477",
+  "evaluation_split": "test",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "final_test_accuracy": 72.36,
+        "final_test_loss": 1.2475951945781707
+      },
+      "peak_memory_bytes": 1848352256,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "dense-s1245",
+      "method_id": "dense",
+      "seed": 1245,
+      "repetition": 1,
+      "source_commit": "d2c38bc2062e06fdfd73185c508e7cc652933de6",
+      "process_status": "completed",
+      "total_wall_seconds": 228.68631539866328
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

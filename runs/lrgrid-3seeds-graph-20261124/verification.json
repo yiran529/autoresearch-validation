@@ -1,0 +1,26 @@
+{
+  "verified_at": 1795491303.6422935,
+  "study_hash": "e3c377c2ba8825fb93242e0db985a3e0a7ba92d9eb7d739d5a29249a0ae7c305",
+  "study_status": "running",
+  "completed_cells_reused": 35,
+  "reused_trial_records": 231,
+  "active_trial": {
+    "benchmark": "llama130m",
+    "method": "powersgd-r32-graph-v1",
+    "lr": 0.005,
+    "seed": 1243,
+    "phase": "search",
+    "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-graph-20261124-search-805059875ea384",
+    "job": "powersgd-r32-graph-v1-s1243",
+    "recipe_hash": "8d9d6462984e402d4542efb171252ccac142cda0e4111d0f81eeafe6228d9a02",
+    "status": "running",
+    "started_at": 1795491278.8068218
+  },
+  "cpu_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q",
+    "passed": 102
+  },
+  "minimum_free_bytes": 0,
+  "training_started": true,
+  "complete": false
+}

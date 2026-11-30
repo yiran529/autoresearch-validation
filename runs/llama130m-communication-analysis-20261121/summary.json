@@ -1,0 +1,268 @@
+{
+  "scope": "Historical130M seed1243 only, Muon matrixLR.01/scalarLR.001, BF16,rank32,20ksteps; not the current LR grid study.",
+  "communication_definition": "Ideal normalized aggregate sent training tensor bits across four GPUs. Includes gradient payload, Dense warmup/head/embedding/norms, GreedyLoRE FP32 scores and200step Dense refresh, and distributed Muon collectives. Excludes protocol headers, startup and evaluation. Not measured physical wire traffic.",
+  "model_elements": 134105856,
+  "per_step_cluster_bits": {
+    "dense_gradient": 12874162176,
+    "dpaq_compressed_gradient": 3218540544,
+    "greedy_ordinary_gradient_including_scores": 5072560128,
+    "muon_common": 4076871552
+  },
+  "refresh_steps_inferred_from_frozen_rule": [
+    1001,
+    1201,
+    1401,
+    1601,
+    1801,
+    2001,
+    2201,
+    2401,
+    2601,
+    2801,
+    3001,
+    3201,
+    3401,
+    3601,
+    3801,
+    4001,
+    4201,
+    4401,
+    4601,
+    4801,
+    5001,
+    5201,
+    5401,
+    5601,
+    5801,
+    6001,
+    6201,
+    6401,
+    6601,
+    6801,
+    7001,
+    7201,
+    7401,
+    7601,
+    7801,
+    8001,
+    8201,
+    8401,
+    8601,
+    8801,
+    9001,
+    9201,
+    9401,
+    9601,
+    9801,
+    10001,
+    10201,
+    10401,
+    10601,
+    10801,
+    11001,
+    11201,
+    11401,
+    11601,
+    11801,
+    12001,
+    12201,
+    12401,
+    12601,
+    12801,
+    13001,
+    13201,
+    13401,
+    13601,
+    13801,
+    14001,
+    14201,
+    14401,
+    14601,
+    14801,
+    15001,
+    15201,
+    15401,
+    15601,
+    15801,
+    16001,
+    16201,
+    16401,
+    16601,
+    16801,
+    17001,
+    17201,
+    17401,
+    17601,
+    17801,
+    18001,
+    18201,
+    18401,
+    18601,
+    18801,
+    19001,
+    19201,
+    19401,
+    19601,
+    19801
+  ],
+  "raw_validation_loss_curves": {
+    "GreedyLoRE": {
+      "1": 10.500619776673641,
+      "1000": 4.194265425218263,
+      "2000": 3.938103002627369,
+      "3000": 3.711855423800081,
+      "4000": 3.597013359835093,
+      "5000": 3.5230032011728616,
+      "6000": 3.469462997265645,
+      "7000": 3.4236543131395814,
+      "8000": 3.3849640773854692,
+      "9000": 3.3488744019376844,
+      "10000": 3.3181999614976,
+      "11000": 3.290050415440271,
+      "12000": 3.2659768553304986,
+      "13000": 3.246505282106274,
+      "14000": 3.231197438626304,
+      "15000": 3.2193864123227582,
+      "16000": 3.212101369540932,
+      "17000": 3.207347190879845,
+      "18000": 3.2043751446172526,
+      "19000": 3.2020119929688025,
+      "20000": 3.2012670974913107
+    },
+    "DPAQ": {
+      "1": 10.500619776673641,
+      "1000": 4.194265425218263,
+      "2000": 3.7873418291563308,
+      "3000": 3.601882582298102,
+      "4000": 3.5023375575047955,
+      "5000": 3.4369681428407928,
+      "6000": 3.385712165327687,
+      "7000": 3.345727905282853,
+      "8000": 3.3103429605919543,
+      "9000": 3.278718324156617,
+      "10000": 3.2506875959449943,
+      "11000": 3.2237579523938664,
+      "12000": 3.200855491910142,
+      "13000": 3.1812240684160895,
+      "14000": 3.164948542693501,
+      "15000": 3.1517739312007524,
+      "16000": 3.1437673136396773,
+      "17000": 3.1372774791440152,
+      "18000": 3.133733905499312,
+      "19000": 3.132035167494769,
+      "20000": 3.130677765081869
+    }
+  },
+  "comparison": [
+    {
+      "cluster_sent_bits_budget": 64000000000000,
+      "methods": {
+        "DPAQ": {
+          "estimated_validation_loss": 3.3298359245849283,
+          "equivalent_step": 7449.117013937632,
+          "bracket": [
+            7000,
+            8000
+          ]
+        },
+        "GreedyLoRE": {
+          "estimated_validation_loss": 3.463945240256501,
+          "equivalent_step": 6120.452204956584,
+          "bracket": [
+            6000,
+            7000
+          ]
+        }
+      },
+      "DPAQ_minus_GreedyLoRE": -0.13410931567157292
+    },
+    {
+      "cluster_sent_bits_budget": 96000000000000,
+      "methods": {
+        "DPAQ": {
+          "estimated_validation_loss": 3.204624426819756,
+          "equivalent_step": 11835.43537113438,
+          "bracket": [
+            11000,
+            12000
+          ]
+        },
+        "GreedyLoRE": {
+          "estimated_validation_loss": 3.3303749781653695,
+          "equivalent_step": 9603.089200875547,
+          "bracket": [
+            9000,
+            10000
+          ]
+        }
+      },
+      "DPAQ_minus_GreedyLoRE": -0.12575055134561364
+    },
+    {
+      "cluster_sent_bits_budget": 128000000000000,
+      "methods": {
+        "DPAQ": {
+          "estimated_validation_loss": 3.142328168644012,
+          "equivalent_step": 16221.753728331127,
+          "bracket": [
+            16000,
+            17000
+          ]
+        },
+        "GreedyLoRE": {
+          "estimated_validation_loss": 3.2451929989036103,
+          "equivalent_step": 13085.72619679451,
+          "bracket": [
+            13000,
+            14000
+          ]
+        }
+      },
+      "DPAQ_minus_GreedyLoRE": -0.10286483025959825
+    }
+  ],
+  "final_cluster_bits": {
+    "GreedyLoRE": 191531387842560,
+    "DPAQ": 155563863552000
+  },
+  "final_validation_loss": {
+    "GreedyLoRE": 3.2012670974913107,
+    "DPAQ": 3.130677765081869
+  },
+  "sources": [
+    {
+      "method": "GreedyLoRE",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/greedylore-streamfix-130m-full-20261025",
+      "history_sha256": "8e508d8f176c40360ce64dc185b3dfefb3534b0347da124aadff00f7c1f0ba49",
+      "results_sha256": "a6c91fa5e56d27988f46048cfc43249b012f8bd7487e818765170d589b69388e",
+      "source_files": {
+        "optimizer/muon.py": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "optimizer/muon_utils.py": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "c4/configs/llama_130m.json": "21f33d6a29062d0ef28e12379f03eb9f0efc27fe9849e91bfca7d05334a561c6",
+        "comm_hooks/subspace_hook.py": "076457f711edc59f702976a7c7835ce873381c3a615c0a5104e4e7f59040e613"
+      }
+    },
+    {
+      "method": "DPAQ",
+      "run": "/home/wyr/CORAL/validation/greedylore-validation/runs/v5-final-four-130m-20261031-offline",
+      "history_sha256": "b67d90886c55e6f0ff1878a7a313f7f8c37a78286fb6bc399d4f174482be7b8d",
+      "results_sha256": "a69e314c123402f2515f95170b3d2bb75edeef6d1d7c36b90e00cb3343a734cc",
+      "source_files": {
+        "optimizer/muon.py": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "optimizer/muon_utils.py": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "c4/configs/llama_130m.json": "21f33d6a29062d0ef28e12379f03eb9f0efc27fe9849e91bfca7d05334a561c6",
+        "comm_hooks/sparse_q4_hook.py": "2af802d1072b917f4d65997ebcf9738c9d40add80309b7b18b2f2c5c6c55500b"
+      }
+    }
+  ],
+  "limitations": [
+    "Only one historical seed.",
+    "Matched-budget losses are linearly interpolated between1000step evaluations.",
+    "Source-derived theoretical traffic, not measured NCCL/PCIe bytes.",
+    "Equal bits correspond to different training steps and LR schedule positions."
+  ],
+  "references": [
+    "https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md",
+    "https://github.com/wandb/wandb/blob/v0.19.0/wandb/sdk/internal/datastore.py"
+  ]
+}

@@ -1,0 +1,3205 @@
+{
+  "status": "completed",
+  "study_hash": "e3c377c2ba8825fb93242e0db985a3e0a7ba92d9eb7d739d5a29249a0ae7c305",
+  "groups": {
+    "glue-rte/dense": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.7617328519855595,
+          "1244": 0.7472924187725631,
+          "1245": 0.7256317689530686
+        },
+        "n": 3,
+        "mean": 0.7448856799037304,
+        "sample_std": 0.01817047998861791,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.7617328519855595,
+            "1244": 0.7472924187725631,
+            "1245": 0.7256317689530686
+          },
+          "n": 3,
+          "mean": 0.7448856799037304,
+          "sample_std": 0.01817047998861791,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.7617328519855595,
+          "2e-05": 0.7328519855595668,
+          "4e-05": 0.5270758122743683,
+          "5e-06": 0.703971119133574
+        },
+        "final_trials": [
+          "final-8d0afe53f44c99",
+          "final-0d4baa2339b4bf",
+          "final-0f0c6b7d43246d"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-rte/greedylore-engineer-streamfix-glue-r8-v1": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.7509025270758123,
+          "1244": 0.6895306859205776,
+          "1245": 0.7220216606498195
+        },
+        "n": 3,
+        "mean": 0.7208182912154032,
+        "sample_std": 0.030703612087059136,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.7509025270758123,
+            "1244": 0.6895306859205776,
+            "1245": 0.7220216606498195
+          },
+          "n": 3,
+          "mean": 0.7208182912154032,
+          "sample_std": 0.030703612087059136,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.7364620938628159,
+          "2e-05": 0.7509025270758123,
+          "4e-05": 0.5270758122743683
+        },
+        "final_trials": [
+          "final-ccc4f7d24fde7f",
+          "final-032e13a9050dde",
+          "final-af0f83c196cd3b"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-rte/greedylore-engineer-streamfix-glue-r16-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.7472924187725631,
+          "1244": 0.7003610108303249,
+          "1245": 0.7364620938628159
+        },
+        "n": 3,
+        "mean": 0.7280385078219013,
+        "sample_std": 0.02457349922582689,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.7472924187725631,
+            "1244": 0.7003610108303249,
+            "1245": 0.7364620938628159
+          },
+          "n": 3,
+          "mean": 0.7280385078219013,
+          "sample_std": 0.02457349922582689,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.7472924187725631,
+          "2e-05": 0.7472924187725631,
+          "4e-05": 0.5270758122743683,
+          "5e-06": 0.6787003610108303
+        },
+        "final_trials": [
+          "final-55329726be4dd8",
+          "final-37f12d1b939389",
+          "final-1707dc733f126a"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-rte/v5-n033-research-glue-v1": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.7978339350180506,
+          "1244": 0.7184115523465704,
+          "1245": 0.776173285198556
+        },
+        "n": 3,
+        "mean": 0.7641395908543923,
+        "sample_std": 0.0410558895529049,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.7978339350180506,
+            "1244": 0.7184115523465704,
+            "1245": 0.776173285198556
+          },
+          "n": 3,
+          "mean": 0.7641395908543923,
+          "sample_std": 0.0410558895529049,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.779783393501805,
+          "2e-05": 0.7978339350180506,
+          "4e-05": 0.5270758122743683
+        },
+        "final_trials": [
+          "final-b60915d95e4ad3",
+          "final-2fd41e8ca811e0",
+          "final-f58ef75df7c64d"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-rte/powersgd-paper-r8": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.7545126353790613,
+          "1244": 0.7617328519855595,
+          "1245": 0.7833935018050542
+        },
+        "n": 3,
+        "mean": 0.766546329723225,
+        "sample_std": 0.015030079418528079,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.7545126353790613,
+            "1244": 0.7617328519855595,
+            "1245": 0.7833935018050542
+          },
+          "n": 3,
+          "mean": 0.766546329723225,
+          "sample_std": 0.015030079418528079,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.7148014440433214,
+          "2e-05": 0.7545126353790613,
+          "4e-05": 0.5270758122743683
+        },
+        "final_trials": [
+          "final-9c376287f0b463",
+          "final-1e512a81373330",
+          "final-75aa9bd7de1e48"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mrpc/dense": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9196235433675249,
+          "1244": 0.8942415044309538,
+          "1245": 0.9016740578380399
+        },
+        "n": 3,
+        "mean": 0.9051797018788396,
+        "sample_std": 0.013049104576559974,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9068627450980392,
+            "1244": 0.8774509803921569,
+            "1245": 0.8848039215686274
+          },
+          "n": 3,
+          "mean": 0.8897058823529411,
+          "sample_std": 0.015306367643133336,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.9323843416370107,
+            "1244": 0.9110320284697508,
+            "1245": 0.9185441941074524
+          },
+          "n": 3,
+          "mean": 0.920653521404738,
+          "sample_std": 0.010831309506864348,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9025560224089635,
+          "2e-05": 0.9196235433675249,
+          "4e-05": 0.8736536868268434
+        },
+        "final_trials": [
+          "final-4e0c54ab475079",
+          "final-127afea1a48eac",
+          "final-50dc4e83d6e024"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mrpc/greedylore-engineer-streamfix-glue-r8-v1": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9139782876501386,
+          "1244": 0.897342284739983,
+          "1245": 0.9118161250514192
+        },
+        "n": 3,
+        "mean": 0.9077122324805136,
+        "sample_std": 0.00904547394456623,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.8995098039215687,
+            "1244": 0.8799019607843137,
+            "1245": 0.8970588235294118
+          },
+          "n": 3,
+          "mean": 0.8921568627450981,
+          "sample_std": 0.01068357584201148,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.9284467713787086,
+            "1244": 0.9147826086956522,
+            "1245": 0.9265734265734266
+          },
+          "n": 3,
+          "mean": 0.9232676022159291,
+          "sample_std": 0.007407677872938667,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9008090404303314,
+          "2e-05": 0.9139782876501386,
+          "4e-05": 0.8895944741532977
+        },
+        "final_trials": [
+          "final-20c7dd0b8ceaa6",
+          "final-f85eb52be242bb",
+          "final-97f35ff4bc6957"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mrpc/greedylore-engineer-streamfix-glue-r16-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9070713391739675,
+          "1244": 0.9137267824528756,
+          "1245": 0.9008090404303314
+        },
+        "n": 3,
+        "mean": 0.9072023873523916,
+        "sample_std": 0.006459868029538422,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.8921568627450981,
+            "1244": 0.8995098039215687,
+            "1245": 0.8848039215686274
+          },
+          "n": 3,
+          "mean": 0.8921568627450981,
+          "sample_std": 0.007352941176470618,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.9219858156028369,
+            "1244": 0.9279437609841827,
+            "1245": 0.9168141592920354
+          },
+          "n": 3,
+          "mean": 0.922247911959685,
+          "sample_std": 0.005569428097360381,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9070713391739675,
+          "2e-05": 0.9054483877614092,
+          "4e-05": 0.8968929839070954,
+          "5e-06": 0.896741103848947
+        },
+        "final_trials": [
+          "final-f8ee3e806f8b6e",
+          "final-a60d7fbf473f7b",
+          "final-dbd7f65c555dbc"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mrpc/v5-n033-research-glue-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9095183328164307,
+          "1244": 0.9005124777183601,
+          "1245": 0.9111628637220013
+        },
+        "n": 3,
+        "mean": 0.9070645580855974,
+        "sample_std": 0.005733536284780652,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.8946078431372549,
+            "1244": 0.8848039215686274,
+            "1245": 0.8970588235294118
+          },
+          "n": 3,
+          "mean": 0.8921568627450981,
+          "sample_std": 0.006484684585942663,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.9244288224956063,
+            "1244": 0.9162210338680927,
+            "1245": 0.9252669039145908
+          },
+          "n": 3,
+          "mean": 0.9219722534260966,
+          "sample_std": 0.004998298702507332,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9095183328164307,
+          "2e-05": 0.9093850503164229,
+          "4e-05": 0.9053098831799855,
+          "5e-06": 0.9054483877614092
+        },
+        "final_trials": [
+          "final-fd332917879dad",
+          "final-d5380c8b0e9718",
+          "final-a379d3d99138aa"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mrpc/powersgd-paper-r8": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9112953692115144,
+          "1244": 0.9138529755159507,
+          "1245": 0.9179352320893208
+        },
+        "n": 3,
+        "mean": 0.914361192272262,
+        "sample_std": 0.00334897864468624,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.8970588235294118,
+            "1244": 0.8995098039215687,
+            "1245": 0.9044117647058824
+          },
+          "n": 3,
+          "mean": 0.9003267973856209,
+          "sample_std": 0.0037439343913037776,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.925531914893617,
+            "1244": 0.9281961471103327,
+            "1245": 0.9314586994727593
+          },
+          "n": 3,
+          "mean": 0.928395587158903,
+          "sample_std": 0.0029684214848333195,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9112953692115144,
+          "2e-05": 0.9074819401444789,
+          "4e-05": 0.896741103848947,
+          "5e-06": 0.8923672566371681
+        },
+        "final_trials": [
+          "final-ac9a57d3625f74",
+          "final-0c09c22a34e0da",
+          "final-ba91d4571ce551"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-stsb/dense": {
+      "selected_lr": 4e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9082460226064989,
+          "1244": 0.9073345045790032,
+          "1245": 0.9087295253372638
+        },
+        "n": 3,
+        "mean": 0.908103350840922,
+        "sample_std": 0.0007083693623485662,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_pearson": {
+          "per_seed": {
+            "1243": 0.9093926548957825,
+            "1244": 0.9080742597579956,
+            "1245": 0.9097645282745361
+          },
+          "n": 3,
+          "mean": 0.9090771476427714,
+          "sample_std": 0.000888206358077317,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_spearmanr": {
+          "per_seed": {
+            "1243": 0.9070993903172153,
+            "1244": 0.9065947494000108,
+            "1245": 0.9076945223999914
+          },
+          "n": 3,
+          "mean": 0.9071295540390725,
+          "sample_std": 0.0005505066307127997,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9002566962333785,
+          "2e-05": 0.9044842502603683,
+          "4e-05": 0.9082460226064989,
+          "8e-05": 0.9015714737379082
+        },
+        "final_trials": [
+          "final-30d28a2a51b185",
+          "final-c18562f33e84e4",
+          "final-77ebbaf5ed44c5"
+        ],
+        "boundary_extension": 8e-05,
+        "selected_lr": 4e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-stsb/greedylore-engineer-streamfix-glue-r8-v1": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9022400086835192,
+          "1244": 0.902464623810922,
+          "1245": 0.9044853603267078
+        },
+        "n": 3,
+        "mean": 0.9030633309403829,
+        "sample_std": 0.0012366239001988606,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_pearson": {
+          "per_seed": {
+            "1243": 0.9036684036254883,
+            "1244": 0.9034332633018494,
+            "1245": 0.9054864645004272
+          },
+          "n": 3,
+          "mean": 0.904196043809255,
+          "sample_std": 0.001123704548849214,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_spearmanr": {
+          "per_seed": {
+            "1243": 0.90081161374155,
+            "1244": 0.9014959843199946,
+            "1245": 0.9034842561529882
+          },
+          "n": 3,
+          "mean": 0.901930618071511,
+          "sample_std": 0.0013883206539997907,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8991275904237611,
+          "2e-05": 0.9022400086835192,
+          "4e-05": 0.8988475092073914
+        },
+        "final_trials": [
+          "final-2f17974cf0040e",
+          "final-575f2e6f3d59e4",
+          "final-b186a414f63f66"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-stsb/greedylore-engineer-streamfix-glue-r16-v1": {
+      "selected_lr": 4e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9076603850337194,
+          "1244": 0.9095643107886835,
+          "1245": 0.9065068091140768
+        },
+        "n": 3,
+        "mean": 0.9079105016454933,
+        "sample_std": 0.0015440200329560644,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_pearson": {
+          "per_seed": {
+            "1243": 0.9088048338890076,
+            "1244": 0.9102709293365479,
+            "1245": 0.9075775742530823
+          },
+          "n": 3,
+          "mean": 0.9088844458262125,
+          "sample_std": 0.0013484413026960478,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_spearmanr": {
+          "per_seed": {
+            "1243": 0.9065159361784312,
+            "1244": 0.9088576922408191,
+            "1245": 0.9054360439750713
+          },
+          "n": 3,
+          "mean": 0.9069365574647739,
+          "sample_std": 0.0017491743519493065,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8998448882768793,
+          "2e-05": 0.9035023133319138,
+          "4e-05": 0.9076603850337194,
+          "8e-05": 0.9005984282447914
+        },
+        "final_trials": [
+          "final-f98341cbe8deb2",
+          "final-d820436547ee5b",
+          "final-c661a57e39bdd5"
+        ],
+        "boundary_extension": 8e-05,
+        "selected_lr": 4e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-stsb/v5-n033-research-glue-v1": {
+      "selected_lr": 4e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9070513534642813,
+          "1244": 0.9054181772105572,
+          "1245": 0.9067182318025571
+        },
+        "n": 3,
+        "mean": 0.9063959208257986,
+        "sample_std": 0.0008629770815244211,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_pearson": {
+          "per_seed": {
+            "1243": 0.9082260131835938,
+            "1244": 0.9064439535140991,
+            "1245": 0.9079698324203491
+          },
+          "n": 3,
+          "mean": 0.907546599706014,
+          "sample_std": 0.0009634721658005662,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_spearmanr": {
+          "per_seed": {
+            "1243": 0.9058766937449689,
+            "1244": 0.9043924009070153,
+            "1245": 0.9054666311847649
+          },
+          "n": 3,
+          "mean": 0.9052452419455831,
+          "sample_std": 0.0007665123636440695,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9000825564962152,
+          "2e-05": 0.9042081678820455,
+          "4e-05": 0.9070513534642813,
+          "8e-05": 0.9045849125009792
+        },
+        "final_trials": [
+          "final-6bd56e9a221992",
+          "final-c232578ee7d847",
+          "final-04499ff564ce42"
+        ],
+        "boundary_extension": 8e-05,
+        "selected_lr": 4e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-stsb/powersgd-paper-r8": {
+      "selected_lr": 4e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9047369025336258,
+          "1244": 0.9086769922249953,
+          "1245": 0.9039360403433185
+        },
+        "n": 3,
+        "mean": 0.9057833117006465,
+        "sample_std": 0.002537791420647573,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_pearson": {
+          "per_seed": {
+            "1243": 0.9058569669723511,
+            "1244": 0.9094595313072205,
+            "1245": 0.9053177237510681
+          },
+          "n": 3,
+          "mean": 0.9068780740102133,
+          "sample_std": 0.002251807528437735,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_spearmanr": {
+          "per_seed": {
+            "1243": 0.9036168380949005,
+            "1244": 0.9078944531427701,
+            "1245": 0.9025543569355691
+          },
+          "n": 3,
+          "mean": 0.9046885493910799,
+          "sample_std": 0.0028267615220088026,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9013322947456905,
+          "2e-05": 0.9035120973360619,
+          "4e-05": 0.9047369025336258,
+          "8e-05": 0.9038325838529908
+        },
+        "final_trials": [
+          "final-c6e94abbd0adbf",
+          "final-83804871f8d263",
+          "final-ed7a2d49526c41"
+        ],
+        "boundary_extension": 8e-05,
+        "selected_lr": 4e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-cola/dense": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.6107029287090541,
+          "1244": 0.6182197264087645,
+          "1245": 0.5879759000771466
+        },
+        "n": 3,
+        "mean": 0.605632851731655,
+        "sample_std": 0.0157464763744728,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matthews_correlation": {
+          "per_seed": {
+            "1243": 0.6107029287090541,
+            "1244": 0.6182197264087645,
+            "1245": 0.5879759000771466
+          },
+          "n": 3,
+          "mean": 0.605632851731655,
+          "sample_std": 0.0157464763744728,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.6031588333778671,
+          "2e-05": 0.6107029287090541,
+          "4e-05": 0.5930546484314362
+        },
+        "final_trials": [
+          "final-40f3371b2c688f",
+          "final-94db23349ba103",
+          "final-dacdd6c2020001"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-cola/greedylore-engineer-streamfix-glue-r8-v1": {
+      "selected_lr": 4e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.6115833985586979,
+          "1244": 0.0,
+          "1245": 0.6181875257246454
+        },
+        "n": 3,
+        "mean": 0.4099236414277811,
+        "sample_std": 0.355019643787446,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matthews_correlation": {
+          "per_seed": {
+            "1243": 0.6115833985586979,
+            "1244": 0.0,
+            "1245": 0.6181875257246454
+          },
+          "n": 3,
+          "mean": 0.4099236414277811,
+          "sample_std": 0.355019643787446,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.5930837029344534,
+          "2e-05": 0.582897151722857,
+          "4e-05": 0.6115833985586979,
+          "8e-05": 0.0
+        },
+        "final_trials": [
+          "final-4b5b36c9553af5",
+          "final-faa07a01a8d9f1",
+          "final-8fa2f8a9d7ab2e"
+        ],
+        "boundary_extension": 8e-05,
+        "selected_lr": 4e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-cola/greedylore-engineer-streamfix-glue-r16-v1": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.608358147712731,
+          "1244": 0.5829211024374039,
+          "1245": 0.5803968070604221
+        },
+        "n": 3,
+        "mean": 0.5905586857368523,
+        "sample_std": 0.015466371641746683,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matthews_correlation": {
+          "per_seed": {
+            "1243": 0.608358147712731,
+            "1244": 0.5829211024374039,
+            "1245": 0.5803968070604221
+          },
+          "n": 3,
+          "mean": 0.5905586857368523,
+          "sample_std": 0.015466371641746683,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.6007221525351318,
+          "2e-05": 0.608358147712731,
+          "4e-05": 0.5777940781336061
+        },
+        "final_trials": [
+          "final-ceb77c7715a5d8",
+          "final-7bc659e0b3737c",
+          "final-0b36b562bfeceb"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-cola/v5-n033-research-glue-v1": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.6233293453039225,
+          "1244": 0.5987107026018142,
+          "1245": 0.6032750847516872
+        },
+        "n": 3,
+        "mean": 0.6084383775524747,
+        "sample_std": 0.013096338669014104,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matthews_correlation": {
+          "per_seed": {
+            "1243": 0.6233293453039225,
+            "1244": 0.5987107026018142,
+            "1245": 0.6032750847516872
+          },
+          "n": 3,
+          "mean": 0.6084383775524747,
+          "sample_std": 0.013096338669014104,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.6006378318734895,
+          "2e-05": 0.6233293453039225,
+          "4e-05": 0.6233293453039225
+        },
+        "final_trials": [
+          "final-932a0339005b81",
+          "final-5228ee1fe02cd3",
+          "final-c6e3f5f384aa8d"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-cola/powersgd-paper-r8": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.6258116486803927,
+          "1244": 0.6284086224320302,
+          "1245": 0.6056766490257713
+        },
+        "n": 3,
+        "mean": 0.6199656400460648,
+        "sample_std": 0.012442568723948971,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matthews_correlation": {
+          "per_seed": {
+            "1243": 0.6258116486803927,
+            "1244": 0.6284086224320302,
+            "1245": 0.6056766490257713
+          },
+          "n": 3,
+          "mean": 0.6199656400460648,
+          "sample_std": 0.012442568723948971,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.5726811598747922,
+          "2e-05": 0.6258116486803927,
+          "4e-05": 0.0
+        },
+        "final_trials": [
+          "final-42584cabf194c5",
+          "final-23429313a5efe6",
+          "final-7815a10849c514"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "cifar10/dense": {
+      "selected_lr": 0.0025,
+      "score": {
+        "per_seed": {
+          "1243": 93.04,
+          "1244": 93.14,
+          "1245": 92.96
+        },
+        "n": 3,
+        "mean": 93.04666666666667,
+        "sample_std": 0.09018499505646095,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_test_accuracy": {
+          "per_seed": {
+            "1243": 93.04,
+            "1244": 93.14,
+            "1245": 92.96
+          },
+          "n": 3,
+          "mean": 93.04666666666667,
+          "sample_std": 0.09018499505646095,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_test_loss": {
+          "per_seed": {
+            "1243": 0.34037268042564395,
+            "1244": 0.3497398889809847,
+            "1245": 0.3579064779356122
+          },
+          "n": 3,
+          "mean": 0.3493396824474136,
+          "sample_std": 0.00877374707478378,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.0025": 92.8,
+          "0.005": 92.44,
+          "0.01": 92.6,
+          "0.00125": 92.6
+        },
+        "final_trials": [
+          "final-56b608b24fef65",
+          "final-76307516350e38",
+          "final-0f2ff2f541c16c"
+        ],
+        "boundary_extension": 0.00125,
+        "selected_lr": 0.0025,
+        "optimum_bracketed": true
+      }
+    },
+    "cifar10/greedylore-streamfix-paper-cifar10-v1": {
+      "selected_lr": 0.00125,
+      "score": {
+        "per_seed": {
+          "1243": 92.69,
+          "1244": 92.91,
+          "1245": 92.94
+        },
+        "n": 3,
+        "mean": 92.84666666666666,
+        "sample_std": 0.1365039681962882,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_test_accuracy": {
+          "per_seed": {
+            "1243": 92.69,
+            "1244": 92.91,
+            "1245": 92.94
+          },
+          "n": 3,
+          "mean": 92.84666666666666,
+          "sample_std": 0.1365039681962882,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_test_loss": {
+          "per_seed": {
+            "1243": 0.3477084140479565,
+            "1244": 0.3257089110463858,
+            "1245": 0.3489076662063599
+          },
+          "n": 3,
+          "mean": 0.34077499710023407,
+          "sample_std": 0.01306138442782119,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.0025": 92.7,
+          "0.005": 92.68,
+          "0.01": 92.68,
+          "0.00125": 93.18
+        },
+        "final_trials": [
+          "final-15117c2dd698bb",
+          "final-e6db070e4fca8f",
+          "final-2fc35eb51ae34b"
+        ],
+        "boundary_extension": 0.00125,
+        "selected_lr": 0.00125,
+        "optimum_bracketed": false
+      }
+    },
+    "cifar10/v5-n033-research-resnet-v1": {
+      "selected_lr": 0.00125,
+      "score": {
+        "per_seed": {
+          "1243": 92.78,
+          "1244": 92.94,
+          "1245": 92.99
+        },
+        "n": 3,
+        "mean": 92.90333333333334,
+        "sample_std": 0.10969655114602585,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_test_accuracy": {
+          "per_seed": {
+            "1243": 92.78,
+            "1244": 92.94,
+            "1245": 92.99
+          },
+          "n": 3,
+          "mean": 92.90333333333334,
+          "sample_std": 0.10969655114602585,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_test_loss": {
+          "per_seed": {
+            "1243": 0.3492779812589288,
+            "1244": 0.33596719451248647,
+            "1245": 0.342138701453805
+          },
+          "n": 3,
+          "mean": 0.3424612924084067,
+          "sample_std": 0.006661254359751567,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.0025": 92.8,
+          "0.005": 92.42,
+          "0.01": 92.68,
+          "0.00125": 93.1
+        },
+        "final_trials": [
+          "final-3b41f2dc370585",
+          "final-8bf33af6828625",
+          "final-6da6c8395cb751"
+        ],
+        "boundary_extension": 0.00125,
+        "selected_lr": 0.00125,
+        "optimum_bracketed": false
+      }
+    },
+    "cifar10/powersgd-paper-r64": {
+      "selected_lr": 0.01,
+      "score": {
+        "per_seed": {
+          "1243": 92.42,
+          "1244": 92.91,
+          "1245": 92.59
+        },
+        "n": 3,
+        "mean": 92.64,
+        "sample_std": 0.24879710609249162,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_test_accuracy": {
+          "per_seed": {
+            "1243": 92.42,
+            "1244": 92.91,
+            "1245": 92.59
+          },
+          "n": 3,
+          "mean": 92.64,
+          "sample_std": 0.24879710609249162,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_test_loss": {
+          "per_seed": {
+            "1243": 0.35844918571412565,
+            "1244": 0.3545016922056675,
+            "1245": 0.3504584253579378
+          },
+          "n": 3,
+          "mean": 0.35446976775924366,
+          "sample_std": 0.003995475834642905,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.0025": 92.82,
+          "0.005": 92.92,
+          "0.01": 93.02,
+          "0.02": 91.72
+        },
+        "final_trials": [
+          "final-498212f1553f6a",
+          "final-0edbc35072da8a",
+          "final-ce50e74c2cd0ce"
+        ],
+        "boundary_extension": 0.02,
+        "selected_lr": 0.01,
+        "optimum_bracketed": true
+      }
+    },
+    "cifar100/dense": {
+      "selected_lr": 0.0005,
+      "score": {
+        "per_seed": {
+          "1243": 72.92,
+          "1244": 72.94,
+          "1245": 72.36
+        },
+        "n": 3,
+        "mean": 72.74,
+        "sample_std": 0.32924155266308663,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_test_accuracy": {
+          "per_seed": {
+            "1243": 72.92,
+            "1244": 72.94,
+            "1245": 72.36
+          },
+          "n": 3,
+          "mean": 72.74,
+          "sample_std": 0.32924155266308663,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_test_loss": {
+          "per_seed": {
+            "1243": 1.2364858305454254,
+            "1244": 1.2309623461961747,
+            "1245": 1.2475951945781707
+          },
+          "n": 3,
+          "mean": 1.2383477904399236,
+          "sample_std": 0.008471309362262503,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.00025": 71.88,
+          "0.0005": 73.04,
+          "0.001": 71.42
+        },
+        "final_trials": [
+          "final-e6f85acb876b1b",
+          "final-46b062f9d9b414",
+          "final-0efa330f87e170"
+        ],
+        "selected_lr": 0.0005,
+        "optimum_bracketed": true
+      }
+    },
+    "cifar100/greedylore-streamfix-paper-cifar100-v1": {
+      "selected_lr": 0.00025,
+      "score": {
+        "per_seed": {
+          "1243": 73.05,
+          "1244": 72.47,
+          "1245": 72.42
+        },
+        "n": 3,
+        "mean": 72.64666666666666,
+        "sample_std": 0.35019042438840614,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_test_accuracy": {
+          "per_seed": {
+            "1243": 73.05,
+            "1244": 72.47,
+            "1245": 72.42
+          },
+          "n": 3,
+          "mean": 72.64666666666666,
+          "sample_std": 0.35019042438840614,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_test_loss": {
+          "per_seed": {
+            "1243": 1.1548554533720017,
+            "1244": 1.1583780419826508,
+            "1245": 1.1421283704042435
+          },
+          "n": 3,
+          "mean": 1.1517872885862988,
+          "sample_std": 0.008548285381624514,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.00025": 71.66,
+          "0.0005": 71.66,
+          "0.001": 71.24,
+          "0.000125": 70.32
+        },
+        "final_trials": [
+          "final-b81d7af8d480a0",
+          "final-12d3a055795f5c",
+          "final-25ff41f1527f29"
+        ],
+        "boundary_extension": 0.000125,
+        "selected_lr": 0.00025,
+        "optimum_bracketed": true
+      }
+    },
+    "cifar100/v5-n033-research-resnet-v1": {
+      "selected_lr": 0.00025,
+      "score": {
+        "per_seed": {
+          "1243": 72.22,
+          "1244": 71.95,
+          "1245": 72.24
+        },
+        "n": 3,
+        "mean": 72.13666666666667,
+        "sample_std": 0.16196707484341433,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_test_accuracy": {
+          "per_seed": {
+            "1243": 72.22,
+            "1244": 71.95,
+            "1245": 72.24
+          },
+          "n": 3,
+          "mean": 72.13666666666667,
+          "sample_std": 0.16196707484341433,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_test_loss": {
+          "per_seed": {
+            "1243": 1.1673643398284912,
+            "1244": 1.1710371094942094,
+            "1245": 1.1490846145153046
+          },
+          "n": 3,
+          "mean": 1.1624953546126684,
+          "sample_std": 0.011758327760512334,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.00025": 72.48,
+          "0.0005": 71.82,
+          "0.001": 71.06,
+          "0.000125": 70.28
+        },
+        "final_trials": [
+          "final-31222a44a50990",
+          "final-5df050307131d3",
+          "final-678a39a77732c9"
+        ],
+        "boundary_extension": 0.000125,
+        "selected_lr": 0.00025,
+        "optimum_bracketed": true
+      }
+    },
+    "cifar100/powersgd-paper-r64": {
+      "selected_lr": 0.0005,
+      "score": {
+        "per_seed": {
+          "1243": 72.97,
+          "1244": 72.54,
+          "1245": 72.24
+        },
+        "n": 3,
+        "mean": 72.58333333333333,
+        "sample_std": 0.366924152016918,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_test_accuracy": {
+          "per_seed": {
+            "1243": 72.97,
+            "1244": 72.54,
+            "1245": 72.24
+          },
+          "n": 3,
+          "mean": 72.58333333333333,
+          "sample_std": 0.366924152016918,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_test_loss": {
+          "per_seed": {
+            "1243": 1.2146469753980638,
+            "1244": 1.2447683280706405,
+            "1245": 1.2342607462406159
+          },
+          "n": 3,
+          "mean": 1.2312253499031067,
+          "sample_std": 0.015288367960667347,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.00025": 71.72,
+          "0.0005": 72.04,
+          "0.001": 71.42
+        },
+        "final_trials": [
+          "final-b78d3259e12751",
+          "final-36eac6729b8c95",
+          "final-1957a5f5a0764e"
+        ],
+        "selected_lr": 0.0005,
+        "optimum_bracketed": true
+      }
+    },
+    "llama60m/dense": {
+      "selected_lr": 0.005,
+      "score": {
+        "per_seed": {
+          "1243": 3.473567168027209,
+          "1244": 3.4760035986370523,
+          "1245": 3.4721518689525106
+        },
+        "n": 3,
+        "mean": 3.4739075452055905,
+        "sample_std": 0.00194829357602165,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_eval_loss": {
+          "per_seed": {
+            "1243": 3.473567168027209,
+            "1244": 3.4760035986370523,
+            "1245": 3.4721518689525106
+          },
+          "n": 3,
+          "mean": 3.4739075452055905,
+          "sample_std": 0.00194829357602165,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_eval_ppl": {
+          "per_seed": {
+            "1243": 32.251584313244244,
+            "1244": 32.33025886410399,
+            "1245": 32.205970961689175
+          },
+          "n": 3,
+          "mean": 32.26260471301247,
+          "sample_std": 0.06287255028990946,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.01": 3.7965300458669944,
+          "0.02": 3.91208770865315,
+          "0.04": 4.509629767393257,
+          "0.005": 3.7861055584651786
+        },
+        "final_trials": [
+          "final-b38f04e3bebf02",
+          "final-6768a2cb42fe93",
+          "final-fb366b7d0055f6"
+        ],
+        "boundary_extension": 0.005,
+        "selected_lr": 0.005,
+        "optimum_bracketed": false
+      }
+    },
+    "llama60m/greedylore-engineer-streamfix": {
+      "selected_lr": 0.005,
+      "score": {
+        "per_seed": {
+          "1243": 3.5222397900219695,
+          "1244": 3.522723203511618,
+          "1245": 3.5204377548684698
+        },
+        "n": 3,
+        "mean": 3.5218002494673524,
+        "sample_std": 0.0012044566407644927,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_eval_loss": {
+          "per_seed": {
+            "1243": 3.5222397900219695,
+            "1244": 3.522723203511618,
+            "1245": 3.5204377548684698
+          },
+          "n": 3,
+          "mean": 3.5218002494673524,
+          "sample_std": 0.0012044566407644927,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_eval_ppl": {
+          "per_seed": {
+            "1243": 33.86018329540907,
+            "1244": 33.87655572178308,
+            "1245": 33.79922099940408
+          },
+          "n": 3,
+          "mean": 33.84532000553207,
+          "sample_std": 0.04075356255390395,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.01": 3.9389954279177855,
+          "0.02": 4.0489014111533805,
+          "0.04": 4.940074992598085,
+          "0.005": 3.8882736416552426
+        },
+        "final_trials": [
+          "final-7fbb31ccf20a55",
+          "final-2d7f729a69625f",
+          "final-8b08a23d33b0da"
+        ],
+        "boundary_extension": 0.005,
+        "selected_lr": 0.005,
+        "optimum_bracketed": false
+      }
+    },
+    "llama60m/v5-n033-research": {
+      "selected_lr": 0.005,
+      "score": {
+        "per_seed": {
+          "1243": 3.476813489461912,
+          "1244": 3.480113473227459,
+          "1245": 3.475739183873528
+        },
+        "n": 3,
+        "mean": 3.477555382187633,
+        "sample_std": 0.0022795625567938785,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_eval_loss": {
+          "per_seed": {
+            "1243": 3.476813489461912,
+            "1244": 3.480113473227459,
+            "1245": 3.475739183873528
+          },
+          "n": 3,
+          "mean": 3.477555382187633,
+          "sample_std": 0.0022795625567938785,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_eval_ppl": {
+          "per_seed": {
+            "1243": 32.356453450068976,
+            "1244": 32.46340559427657,
+            "1245": 32.32171139643987
+          },
+          "n": 3,
+          "mean": 32.38052348026181,
+          "sample_std": 0.0738500926895781,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.01": 3.8020335300542643,
+          "0.02": 3.9090381133326533,
+          "0.04": 4.47554060417045,
+          "0.005": 3.7936279057182594
+        },
+        "final_trials": [
+          "final-ea7618d3f95f01",
+          "final-14de47c257ebfe",
+          "final-bcf7a2e58133cd"
+        ],
+        "boundary_extension": 0.005,
+        "selected_lr": 0.005,
+        "optimum_bracketed": false
+      }
+    },
+    "llama60m/powersgd-r32-graph-v1": {
+      "selected_lr": 0.005,
+      "score": {
+        "per_seed": {
+          "1243": 3.498109553944412,
+          "1244": 3.5005312351495186,
+          "1245": 3.4972163107112557
+        },
+        "n": 3,
+        "mean": 3.4986190332683953,
+        "sample_std": 0.0017151845072828295,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_eval_loss": {
+          "per_seed": {
+            "1243": 3.498109553944412,
+            "1244": 3.5005312351495186,
+            "1245": 3.4972163107112557
+          },
+          "n": 3,
+          "mean": 3.4986190332683953,
+          "sample_std": 0.0017151845072828295,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_eval_ppl": {
+          "per_seed": {
+            "1243": 33.05290811966142,
+            "1244": 33.13304872436135,
+            "1245": 33.02339701540668
+          },
+          "n": 3,
+          "mean": 33.069784619809816,
+          "sample_std": 0.05674051913856818,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.01": 3.832605727651814,
+          "0.02": 3.9752793725415065,
+          "0.04": 4.601969425735775,
+          "0.005": 3.8159102551981348
+        },
+        "final_trials": [
+          "final-a2abb8742f9848",
+          "final-ac1fc29261b1f8",
+          "final-5caa114a874832"
+        ],
+        "boundary_extension": 0.005,
+        "selected_lr": 0.005,
+        "optimum_bracketed": false
+      }
+    },
+    "llama130m/dense": {
+      "selected_lr": 0.01,
+      "score": {
+        "per_seed": {
+          "1243": 3.13208938496926,
+          "1244": 3.1340327624943085,
+          "1245": 3.1349898721272482
+        },
+        "n": 3,
+        "mean": 3.133704006530272,
+        "sample_std": 0.0014779265209510486,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_eval_loss": {
+          "per_seed": {
+            "1243": 3.13208938496926,
+            "1244": 3.1340327624943085,
+            "1245": 3.1349898721272482
+          },
+          "n": 3,
+          "mean": 3.133704006530272,
+          "sample_std": 0.0014779265209510486,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_eval_ppl": {
+          "per_seed": {
+            "1243": 22.921822054792226,
+            "1244": 22.96641112126814,
+            "1245": 22.988403017235274
+          },
+          "n": 3,
+          "mean": 22.958878731098547,
+          "sample_std": 0.03392357316396502,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.005": 3.3926994380764475,
+          "0.01": 3.383916709481667,
+          "0.02": 3.5202629110551027
+        },
+        "final_trials": [
+          "final-e3b23762d20cfc",
+          "final-27b1b3f36d93b2",
+          "final-074cb5856d9e11"
+        ],
+        "selected_lr": 0.01,
+        "optimum_bracketed": true
+      }
+    },
+    "llama130m/greedylore-engineer-streamfix": {
+      "selected_lr": 0.005,
+      "score": {
+        "per_seed": {
+          "1243": 3.1882070026472733,
+          "1244": 3.1883279648713807,
+          "1245": 3.191089087648629
+        },
+        "n": 3,
+        "mean": 3.1892080183890945,
+        "sample_std": 0.00163017610529971,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_eval_loss": {
+          "per_seed": {
+            "1243": 3.1882070026472733,
+            "1244": 3.1883279648713807,
+            "1245": 3.191089087648629
+          },
+          "n": 3,
+          "mean": 3.1892080183890945,
+          "sample_std": 0.00163017610529971,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_eval_ppl": {
+          "per_seed": {
+            "1243": 24.244917375361812,
+            "1244": 24.247850271872103,
+            "1245": 24.314894079054582
+          },
+          "n": 3,
+          "mean": 24.2692205754295,
+          "sample_std": 0.03958158878225936,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.005": 3.4576681152235627,
+          "0.01": 3.469462997265645,
+          "0.02": 3.8424775501153206,
+          "0.0025": 3.483238938179701
+        },
+        "final_trials": [
+          "final-94ce89023ff34e",
+          "final-0195254c474253",
+          "final-550581c2065fe0"
+        ],
+        "boundary_extension": 0.0025,
+        "selected_lr": 0.005,
+        "optimum_bracketed": true
+      }
+    },
+    "llama130m/v5-n033-research": {
+      "selected_lr": 0.01,
+      "score": {
+        "per_seed": {
+          "1243": 3.130677765081869,
+          "1244": 3.132828531522207,
+          "1245": 3.132909229504159
+        },
+        "n": 3,
+        "mean": 3.132138508702745,
+        "sample_std": 0.001265684394120585,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_eval_loss": {
+          "per_seed": {
+            "1243": 3.130677765081869,
+            "1244": 3.132828531522207,
+            "1245": 3.132909229504159
+          },
+          "n": 3,
+          "mean": 3.132138508702745,
+          "sample_std": 0.001265684394120585,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_eval_ppl": {
+          "per_seed": {
+            "1243": 22.889487982003796,
+            "1244": 22.938770903621233,
+            "1245": 22.940622090834143
+          },
+          "n": 3,
+          "mean": 22.92296032548639,
+          "sample_std": 0.029002673276560125,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.005": 3.3972562157428166,
+          "0.01": 3.385712165327687,
+          "0.02": 3.5234898397827443
+        },
+        "final_trials": [
+          "final-15b8876b7196f3",
+          "final-0bd54f06c874bd",
+          "final-0b1113661957b5"
+        ],
+        "selected_lr": 0.01,
+        "optimum_bracketed": true
+      }
+    },
+    "llama130m/powersgd-r32-graph-v1": {
+      "selected_lr": 0.005,
+      "score": {
+        "per_seed": {
+          "1243": 3.242604912819122,
+          "1244": 3.2477146057826998,
+          "1245": 3.246400094047865
+        },
+        "n": 3,
+        "mean": 3.245573204216562,
+        "sample_std": 0.002653309375165782,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "final_eval_loss": {
+          "per_seed": {
+            "1243": 3.242604912819122,
+            "1244": 3.2477146057826998,
+            "1245": 3.246400094047865
+          },
+          "n": 3,
+          "mean": 3.245573204216562,
+          "sample_std": 0.002653309375165782,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "final_eval_ppl": {
+          "per_seed": {
+            "1243": 25.60032157215998,
+            "1244": 25.73146612402228,
+            "1245": 25.69766403133883
+          },
+          "n": 3,
+          "mean": 25.676483909173697,
+          "sample_std": 0.0680894378886205,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "0.005": 3.4494396423568694,
+          "0.01": 3.4499204760613353,
+          "0.02": 3.725773461272433,
+          "0.0025": 3.4780670769027897
+        },
+        "final_trials": [
+          "final-55bbf9a2283f21",
+          "final-7660692e070655",
+          "final-a88a5c819bdacf"
+        ],
+        "boundary_extension": 0.0025,
+        "selected_lr": 0.005,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-sst2/dense": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.944954128440367,
+          "1244": 0.9461009174311926,
+          "1245": 0.9415137614678899
+        },
+        "n": 3,
+        "mean": 0.9441896024464832,
+        "sample_std": 0.0023872316507639038,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.944954128440367,
+            "1244": 0.9461009174311926,
+            "1245": 0.9415137614678899
+          },
+          "n": 3,
+          "mean": 0.9441896024464832,
+          "sample_std": 0.0023872316507639038,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9346330275229358,
+          "2e-05": 0.9369266055045872,
+          "4e-05": 0.8967889908256881
+        },
+        "final_trials": [
+          "final-0b6c04780f621c",
+          "final-f8099765072b21",
+          "final-3908c9b11c9fe7"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-sst2/greedylore-engineer-streamfix-glue-r8-v1": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9438073394495413,
+          "1244": 0.948394495412844,
+          "1245": 0.9403669724770642
+        },
+        "n": 3,
+        "mean": 0.9441896024464832,
+        "sample_std": 0.0040273905783076115,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9438073394495413,
+            "1244": 0.948394495412844,
+            "1245": 0.9403669724770642
+          },
+          "n": 3,
+          "mean": 0.9441896024464832,
+          "sample_std": 0.0040273905783076115,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9369266055045872,
+          "2e-05": 0.944954128440367,
+          "4e-05": 0.9162844036697247
+        },
+        "final_trials": [
+          "final-3ae5f343cab43d",
+          "final-f902fffc0329cb",
+          "final-5ce75914bcb845"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-sst2/greedylore-engineer-streamfix-glue-r16-v1": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9472477064220184,
+          "1244": 0.9472477064220184,
+          "1245": 0.9472477064220184
+        },
+        "n": 3,
+        "mean": 0.9472477064220184,
+        "sample_std": 0.0,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9472477064220184,
+            "1244": 0.9472477064220184,
+            "1245": 0.9472477064220184
+          },
+          "n": 3,
+          "mean": 0.9472477064220184,
+          "sample_std": 0.0,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9334862385321101,
+          "2e-05": 0.9461009174311926,
+          "4e-05": 0.9277522935779816
+        },
+        "final_trials": [
+          "final-777b624087340c",
+          "final-a0fcf7ec0c4e61",
+          "final-fc59eef16e7d7a"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-sst2/v5-n033-research-glue-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.944954128440367,
+          "1244": 0.9495412844036697,
+          "1245": 0.948394495412844
+        },
+        "n": 3,
+        "mean": 0.9476299694189603,
+        "sample_std": 0.0023872316507639038,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.944954128440367,
+            "1244": 0.9495412844036697,
+            "1245": 0.948394495412844
+          },
+          "n": 3,
+          "mean": 0.9476299694189603,
+          "sample_std": 0.0023872316507639038,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9334862385321101,
+          "2e-05": 0.9334862385321101,
+          "4e-05": 0.9128440366972477,
+          "5e-06": 0.9311926605504587
+        },
+        "final_trials": [
+          "final-c2b2c7c3a659ea",
+          "final-44b300247281d5",
+          "final-92eeafead1d332"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-sst2/powersgd-paper-r8": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9461009174311926,
+          "1244": 0.9518348623853211,
+          "1245": 0.944954128440367
+        },
+        "n": 3,
+        "mean": 0.9476299694189603,
+        "sample_std": 0.0036864108413581786,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9461009174311926,
+            "1244": 0.9518348623853211,
+            "1245": 0.944954128440367
+          },
+          "n": 3,
+          "mean": 0.9476299694189603,
+          "sample_std": 0.0036864108413581786,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9380733944954128,
+          "2e-05": 0.9243119266055045,
+          "4e-05": 0.926605504587156,
+          "5e-06": 0.9277522935779816
+        },
+        "final_trials": [
+          "final-aa06a8b547b0aa",
+          "final-5252ae5ca4ca4e",
+          "final-be6a93024f3244"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qnli/dense": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9271462566355483,
+          "1244": 0.9273293062419916,
+          "1245": 0.9254988101775581
+        },
+        "n": 3,
+        "mean": 0.9266581243516994,
+        "sample_std": 0.001008158621139728,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9271462566355483,
+            "1244": 0.9273293062419916,
+            "1245": 0.9254988101775581
+          },
+          "n": 3,
+          "mean": 0.9266581243516994,
+          "sample_std": 0.001008158621139728,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9209225700164745,
+          "2e-05": 0.918542925132711,
+          "4e-05": 0.9070107999267801,
+          "5e-06": 0.920190371590701
+        },
+        "final_trials": [
+          "final-f8070ba52636f3",
+          "final-b7b35b519eb05c",
+          "final-acded1bafd0b5d"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qnli/greedylore-engineer-streamfix-glue-r8-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9282445542742083,
+          "1244": 0.928610653487095,
+          "1245": 0.9242174629324547
+        },
+        "n": 3,
+        "mean": 0.927024223564586,
+        "sample_std": 0.002437608683316659,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9282445542742083,
+            "1244": 0.928610653487095,
+            "1245": 0.9242174629324547
+          },
+          "n": 3,
+          "mean": 0.927024223564586,
+          "sample_std": 0.002437608683316659,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9181768259198243,
+          "2e-05": 0.917993776313381,
+          "4e-05": 0.9071938495332235,
+          "5e-06": 0.9146988833974007
+        },
+        "final_trials": [
+          "final-c7bd61361ed4b7",
+          "final-76541384d6e440",
+          "final-dc82c7d3aa9b63"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qnli/greedylore-engineer-streamfix-glue-r16-v1": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9264140582097748,
+          "1244": 0.9275123558484349,
+          "1245": 0.9236683141131247
+        },
+        "n": 3,
+        "mean": 0.9258649093904449,
+        "sample_std": 0.001979984225954966,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9264140582097748,
+            "1244": 0.9275123558484349,
+            "1245": 0.9236683141131247
+          },
+          "n": 3,
+          "mean": 0.9258649093904449,
+          "sample_std": 0.001979984225954966,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9163463298553908,
+          "2e-05": 0.9212886692293611,
+          "4e-05": 0.8973091707852828
+        },
+        "final_trials": [
+          "final-7e8ef69f9a3645",
+          "final-7a79267a51e5ec",
+          "final-0a3c8ffba997d9"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qnli/v5-n033-research-glue-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9258649093904449,
+          "1244": 0.9304411495515285,
+          "1245": 0.9265971078162182
+        },
+        "n": 3,
+        "mean": 0.9276343889193972,
+        "sample_std": 0.00245814107980762,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9258649093904449,
+            "1244": 0.9304411495515285,
+            "1245": 0.9265971078162182
+          },
+          "n": 3,
+          "mean": 0.9276343889193972,
+          "sample_std": 0.00245814107980762,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.9225700164744646,
+          "2e-05": 0.914881933003844,
+          "4e-05": 0.9099395936298736,
+          "5e-06": 0.919092073952041
+        },
+        "final_trials": [
+          "final-56ddd78c9fa656",
+          "final-bab9490b83ce5e",
+          "final-06ef37ffe67727"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qnli/powersgd-paper-r8": {
+      "selected_lr": 2e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9287937030935384,
+          "1244": 0.9258649093904449,
+          "1245": 0.9265971078162182
+        },
+        "n": 3,
+        "mean": 0.9270852401000671,
+        "sample_std": 0.0015241925677950774,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9287937030935384,
+            "1244": 0.9258649093904449,
+            "1245": 0.9265971078162182
+          },
+          "n": 3,
+          "mean": 0.9270852401000671,
+          "sample_std": 0.0015241925677950774,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.920190371590701,
+          "2e-05": 0.9212886692293611,
+          "4e-05": 0.9068277503203368
+        },
+        "final_trials": [
+          "final-84ae119621c04c",
+          "final-73115bfab2009f",
+          "final-85d72d61cb5f9e"
+        ],
+        "selected_lr": 2e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qqp/dense": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9024778010545671,
+          "1244": 0.9008124995906125,
+          "1245": 0.9016068714312593
+        },
+        "n": 3,
+        "mean": 0.9016323906921463,
+        "sample_std": 0.0008329439752885556,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.916176106851348,
+            "1244": 0.9147415285678951,
+            "1245": 0.9155082859262924
+          },
+          "n": 3,
+          "mean": 0.9154753071151785,
+          "sample_std": 0.0007178575167298077,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.8887794952577861,
+            "1244": 0.8868834706133298,
+            "1245": 0.8877054569362262
+          },
+          "n": 3,
+          "mean": 0.887789474269114,
+          "sample_std": 0.0009508004771063002,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8832798291152657,
+          "2e-05": 0.8748099441662553,
+          "4e-05": 0.8678449168195898,
+          "5e-06": 0.8768237905860203
+        },
+        "final_trials": [
+          "final-9471457a5a84c6",
+          "final-3e67865929f33c",
+          "final-8f9f26cd6cd490"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qqp/greedylore-engineer-streamfix-glue-r8-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.8987509275290626,
+          "1244": 0.8978495589981847,
+          "1245": 0.898722400364387
+        },
+        "n": 3,
+        "mean": 0.8984409622972115,
+        "sample_std": 0.0005123688577146903,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9128864704427405,
+            "1244": 0.9120207766510018,
+            "1245": 0.9130101409844175
+          },
+          "n": 3,
+          "mean": 0.9126391293593866,
+          "sample_std": 0.000539067393462805,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.8846153846153846,
+            "1244": 0.8836783413453677,
+            "1245": 0.8844346597443564
+          },
+          "n": 3,
+          "mean": 0.8842427952350362,
+          "sample_std": 0.0004971131812007025,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.876753471608777,
+          "2e-05": 0.8728457131185003,
+          "4e-05": 0.8572684705283797,
+          "5e-06": 0.8709124139826225
+        },
+        "final_trials": [
+          "final-b6544950c717e9",
+          "final-6236c8e85b4899",
+          "final-f53c28df4db1ee"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qqp/greedylore-engineer-streamfix-glue-r16-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9002654451961563,
+          "1244": 0.900286984506208,
+          "1245": 0.8994737983873426
+        },
+        "n": 3,
+        "mean": 0.9000087426965689,
+        "sample_std": 0.0004634005243303066,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9143210487261935,
+            "1244": 0.9140737076428395,
+            "1245": 0.9136037595844669
+          },
+          "n": 3,
+          "mean": 0.9139995053178332,
+          "sample_std": 0.00036435616776299634,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.8862098416661192,
+            "1244": 0.8865002613695766,
+            "1245": 0.8853438371902183
+          },
+          "n": 3,
+          "mean": 0.8860179800753046,
+          "sample_std": 0.0006016123113547112,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8811160440877692,
+          "2e-05": 0.879287164340195,
+          "4e-05": 0.8570162010731484,
+          "5e-06": 0.8732137262098524
+        },
+        "final_trials": [
+          "final-f081fec5faa7a2",
+          "final-83a61aa144b04f",
+          "final-42513c4d26fc82"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qqp/v5-n033-research-glue-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.901702711036622,
+          "1244": 0.900605616246599,
+          "1245": 0.900934165736733
+        },
+        "n": 3,
+        "mean": 0.9010808310066514,
+        "sample_std": 0.0005630606278404659,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.91535988127628,
+            "1244": 0.9144694533762058,
+            "1245": 0.9149146673262429
+          },
+          "n": 3,
+          "mean": 0.9149146673262429,
+          "sample_std": 0.0004452139500371044,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.888045540796964,
+            "1244": 0.886741779116992,
+            "1245": 0.8869536641472231
+          },
+          "n": 3,
+          "mean": 0.8872469946870597,
+          "sample_std": 0.0006996289972131148,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.881830244186138,
+          "2e-05": 0.8781245489451313,
+          "4e-05": 0.8692052107066539,
+          "5e-06": 0.8770870127238523
+        },
+        "final_trials": [
+          "final-275e5293c27752",
+          "final-bb5388e48f2c98",
+          "final-24453f7bab4a09"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-qqp/powersgd-paper-r8": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.9022196180806656,
+          "1244": 0.902313808437173,
+          "1245": 0.9007845936037727
+        },
+        "n": 3,
+        "mean": 0.9017726733738705,
+        "sample_std": 0.0008569971877853778,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_accuracy": {
+          "per_seed": {
+            "1243": 0.9160029680930003,
+            "1244": 0.916052436309671,
+            "1245": 0.9147909967845659
+          },
+          "n": 3,
+          "mean": 0.9156154670624124,
+          "sample_std": 0.0007144404841583323,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_f1": {
+          "per_seed": {
+            "1243": 0.8884362680683311,
+            "1244": 0.888575180564675,
+            "1245": 0.8867781904229796
+          },
+          "n": 3,
+          "mean": 0.8879298796853285,
+          "sample_std": 0.0009998076255798359,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8848228120233774,
+          "2e-05": 0.8828813882927287,
+          "4e-05": 0.8633672261585961,
+          "5e-06": 0.8791847801341246
+        },
+        "final_trials": [
+          "final-aa014c9d96dfce",
+          "final-1ba01be347e894",
+          "final-d52daed9d33d51"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mnli/dense": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.8781002399144133,
+          "1244": 0.8770309772698917,
+          "1245": 0.8751482211390795
+        },
+        "n": 3,
+        "mean": 0.8767598127744615,
+        "sample_std": 0.0014945739694532452,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matched_accuracy": {
+          "per_seed": {
+            "1243": 0.8801833927661742,
+            "1244": 0.8786551197147223,
+            "1245": 0.8773306164034641
+          },
+          "n": 3,
+          "mean": 0.8787230429614535,
+          "sample_std": 0.0014276005812180902,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_mismatched_accuracy": {
+          "per_seed": {
+            "1243": 0.8760170870626526,
+            "1244": 0.875406834825061,
+            "1245": 0.8729658258746948
+          },
+          "n": 3,
+          "mean": 0.8747965825874695,
+          "sample_std": 0.0016145756576879256,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8676659370029849,
+          "2e-05": 0.860335511270962,
+          "4e-05": 0.8409397438868043,
+          "5e-06": 0.8648644554029862
+        },
+        "final_trials": [
+          "final-907b6250565142",
+          "final-fa67c1f405a04e",
+          "final-47db300f4759d0"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mnli/greedylore-engineer-streamfix-glue-r8-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.8781511823494619,
+          "1244": 0.8765722311087089,
+          "1245": 0.8746390610343429
+        },
+        "n": 3,
+        "mean": 0.8764541581641712,
+        "sample_std": 0.0017590352322231029,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matched_accuracy": {
+          "per_seed": {
+            "1243": 0.8802852776362711,
+            "1244": 0.8774325012735609,
+            "1245": 0.8766174223127865
+          },
+          "n": 3,
+          "mean": 0.8781117337408728,
+          "sample_std": 0.0019259564447285731,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_mismatched_accuracy": {
+          "per_seed": {
+            "1243": 0.8760170870626526,
+            "1244": 0.8757119609438568,
+            "1245": 0.8726606997558991
+          },
+          "n": 3,
+          "mean": 0.8747965825874695,
+          "sample_std": 0.0018560097224262417,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8647140943914824,
+          "2e-05": 0.8597250828695389,
+          "4e-05": 0.8398705693241982,
+          "5e-06": 0.8618106398394711
+        },
+        "final_trials": [
+          "final-b64c3bb779efe2",
+          "final-4ab53dd45b6e0a",
+          "final-120ca1bafbada3"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mnli/greedylore-engineer-streamfix-glue-r16-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.8766757895352052,
+          "1244": 0.875809944303214,
+          "1245": 0.8749431301701494
+        },
+        "n": 3,
+        "mean": 0.8758096213361896,
+        "sample_std": 0.0008663297276786157,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matched_accuracy": {
+          "per_seed": {
+            "1243": 0.8795720835455935,
+            "1244": 0.8780438104941416,
+            "1245": 0.875394803871625
+          },
+          "n": 3,
+          "mean": 0.8776702326371201,
+          "sample_std": 0.002113548362370739,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_mismatched_accuracy": {
+          "per_seed": {
+            "1243": 0.8737794955248169,
+            "1244": 0.8735760781122864,
+            "1245": 0.8744914564686738
+          },
+          "n": 3,
+          "mean": 0.873949010035259,
+          "sample_std": 0.0004806565933943018,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8656306178127747,
+          "2e-05": 0.8574344349306764,
+          "4e-05": 0.8442991259786936,
+          "5e-06": 0.8634383314673784
+        },
+        "final_trials": [
+          "final-b800e4b812e248",
+          "final-9dd172b3acb3a8",
+          "final-7b20cda1bb8edb"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mnli/v5-n033-research-glue-v1": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.8764719317130958,
+          "1244": 0.8758600059191047,
+          "1245": 0.8764200203769741
+        },
+        "n": 3,
+        "mean": 0.8762506526697249,
+        "sample_std": 0.00033930422857965874,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matched_accuracy": {
+          "per_seed": {
+            "1243": 0.8790626591951095,
+            "1244": 0.8771268466632705,
+            "1245": 0.8778400407539481
+          },
+          "n": 3,
+          "mean": 0.878009848870776,
+          "sample_std": 0.0009790141148174386,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_mismatched_accuracy": {
+          "per_seed": {
+            "1243": 0.8738812042310822,
+            "1244": 0.874593165174939,
+            "1245": 0.875
+          },
+          "n": 3,
+          "mean": 0.8744914564686738,
+          "sample_std": 0.0005662901101332466,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8674114009915743,
+          "2e-05": 0.8603838993304531,
+          "4e-05": 0.8452156493999861,
+          "5e-06": 0.8643556476259125
+        },
+        "final_trials": [
+          "final-14c8f1a6c02510",
+          "final-2fd88e6f1b7d2b",
+          "final-c4eb85c62986e8"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    },
+    "glue-mnli/powersgd-paper-r8": {
+      "selected_lr": 1e-05,
+      "score": {
+        "per_seed": {
+          "1243": 0.8771843330665314,
+          "1244": 0.8745354145259308,
+          "1245": 0.8765217290832392
+        },
+        "n": 3,
+        "mean": 0.8760804922252338,
+        "sample_std": 0.0013784809872941207,
+        "search_seed": 1243,
+        "independent_confirmation": false,
+        "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+      },
+      "metrics": {
+        "eval_matched_accuracy": {
+          "per_seed": {
+            "1243": 0.8795720835455935,
+            "1244": 0.8743759551706571,
+            "1245": 0.8778400407539481
+          },
+          "n": 3,
+          "mean": 0.8772626931567329,
+          "sample_std": 0.002645739066539292,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        },
+        "eval_mismatched_accuracy": {
+          "per_seed": {
+            "1243": 0.8747965825874695,
+            "1244": 0.8746948738812043,
+            "1245": 0.8752034174125305
+          },
+          "n": 3,
+          "mean": 0.8748982912937348,
+          "sample_std": 0.00026909594294795963,
+          "search_seed": 1243,
+          "independent_confirmation": false,
+          "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+        }
+      },
+      "selection": {
+        "status": "completed",
+        "scores": {
+          "1e-05": 0.8687333499272754,
+          "2e-05": 0.8601301560562845,
+          "4e-05": 0.8407368549657683,
+          "5e-06": 0.8660880427452211
+        },
+        "final_trials": [
+          "final-214ce1e8534c36",
+          "final-10b881fee3de4c",
+          "final-a252959470b2eb"
+        ],
+        "boundary_extension": 5e-06,
+        "selected_lr": 1e-05,
+        "optimum_bracketed": true
+      }
+    }
+  },
+  "glue_equal_task_mean_x100": {
+    "Dense": {
+      "per_seed": {
+        "1243": 85.66229715891916,
+        "1244": 85.22952318406216,
+        "1245": 84.59723645526631
+      },
+      "n": 3,
+      "mean": 85.16301893274921,
+      "sample_std": 0.5356357784898208,
+      "search_seed": 1243,
+      "independent_confirmation": false,
+      "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+    },
+    "GreedyLoRE r8": {
+      "per_seed": {
+        "1243": 85.34572781963053,
+        "1244": 76.75955666847894,
+        "1245": 84.9307071070105
+      },
+      "n": 3,
+      "mean": 82.34533053170665,
+      "sample_std": 4.8418707940541275,
+      "search_seed": 1243,
+      "independent_confirmation": false,
+      "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+    },
+    "DPAQ": {
+      "per_seed": {
+        "1243": 86.08408308979018,
+        "1244": 84.74376207497755,
+        "1245": 85.62094068521964
+      },
+      "n": 3,
+      "mean": 85.48292861666246,
+      "sample_std": 0.6807353406336881,
+      "search_seed": 1243,
+      "independent_confirmation": false,
+      "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+    },
+    "PowerSGD r8": {
+      "per_seed": {
+        "1243": 85.63318909345652,
+        "1244": 85.84025546121757,
+        "1245": 85.74748727758828
+      },
+      "n": 3,
+      "mean": 85.74031061075412,
+      "sample_std": 0.10371956698026816,
+      "search_seed": 1243,
+      "independent_confirmation": false,
+      "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+    },
+    "GreedyLoRE r16": {
+      "per_seed": {
+        "1243": 85.2623161257017,
+        "1244": 84.46787746986455,
+        "1245": 84.61884624450352
+      },
+      "n": 3,
+      "mean": 84.78301328002325,
+      "sample_std": 0.4218960845227066,
+      "search_seed": 1243,
+      "independent_confirmation": false,
+      "limitation": "Search seed participates in LR selection; all reported GLUE outcomes use development data."
+    }
+  },
+  "counts": {
+    "planned": 0,
+    "running": 0,
+    "completed": 137,
+    "reused": 236,
+    "diverged": 0,
+    "failed": 0
+  },
+  "limitations": [
+    "30% prefix metrics are a proxy, not proof of full-budget optimal LR.",
+    "Search seed participates in final three-seed results.",
+    "GLUE reports development metrics; no held-out test claim.",
+    "Paths, sizes and mtimes; SHA256 for files <=2MiB. Historical data bytes were not independently archived."
+  ]
+}

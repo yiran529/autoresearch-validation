@@ -1,0 +1,8 @@
+{
+  "predecessor": "runs/lrgrid-3seeds-20261120",
+  "switch_record": "runs/powersgd-graph-switch-20261122/provenance.json",
+  "authorization": "User requested optimized PowerSGD due speed",
+  "tmux_session": "glval-lrgrid-graph-20261122",
+  "checkpoint_policy": "none",
+  "quality_reuse": "Original implementation source ID retained; old elapsed times never used as optimized timings."
+}

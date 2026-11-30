@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "5e2bdb083308ddc8447861f6df1d6064e813704c604f3f4d18386d8bdf921f42",
+  "recipe": "cifar100-final-cab597e0",
+  "evaluation_split": "test",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "final_test_accuracy": 72.24,
+        "final_test_loss": 1.1490846145153046
+      },
+      "peak_memory_bytes": 1848352256,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "v5-n033-research-resnet-v1-s1245",
+      "method_id": "v5-n033-research-resnet-v1",
+      "seed": 1245,
+      "repetition": 1,
+      "source_commit": "2410afc4f56b989b4040e0b9930011dfbf428102",
+      "process_status": "completed",
+      "total_wall_seconds": 235.29776792228222
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

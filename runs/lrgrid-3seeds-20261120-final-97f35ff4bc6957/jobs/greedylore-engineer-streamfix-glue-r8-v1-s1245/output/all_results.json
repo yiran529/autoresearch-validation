@@ -1,0 +1,1 @@
+{"eval_accuracy": 0.8970588235294118, "eval_f1": 0.9265734265734266, "status": "completed", "evaluation_split": "validation", "world_size": 4, "completed_steps": 1150, "expected_steps": 1150, "completed_epochs": 5, "expected_epochs": 5, "peak_memory_bytes_rank0": 3833255936, "best_accuracy": 0.8970588235294118, "best_f1": 0.9265734265734266, "wandb_link": null}

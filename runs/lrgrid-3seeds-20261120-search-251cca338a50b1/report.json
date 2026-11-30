@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "plan_hash": "34b7b6906c8312324078273905a52671528dda7c6adbdebee3febf4f5309d9ab",
+  "recipe": "llama60m-search-a7e46abf",
+  "evaluation_split": "validation",
+  "jobs": [
+    {
+      "status": "verified",
+      "errors": [],
+      "metrics": {
+        "final_eval_loss": 3.9752793725415065,
+        "final_eval_ppl": 53.26499560448426
+      },
+      "peak_memory_bytes": 9087644160,
+      "refresh_coverage": "not certified by generic binding evidence",
+      "id": "powersgd-paper-r32-s1243",
+      "method_id": "powersgd-paper-r32",
+      "seed": 1243,
+      "repetition": 1,
+      "source_commit": "d2c38bc2062e06fdfd73185c508e7cc652933de6",
+      "process_status": "completed",
+      "total_wall_seconds": 4805.294333768077
+    }
+  ],
+  "comparisons": [],
+  "limitations": [
+    "Total wall time includes process startup and evaluation; not pure training throughput.",
+    "Generic hook evidence does not certify algorithmic equivalence or refresh coverage.",
+    "No aggregate scientific pass threshold is imposed."
+  ]
+}

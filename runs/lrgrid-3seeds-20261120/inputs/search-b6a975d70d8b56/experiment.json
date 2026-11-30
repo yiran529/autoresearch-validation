@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "lrgrid-3seeds-20261120-search-b6a975d70d8b56",
+  "recipe": "/home/wyr/CORAL/validation/greedylore-validation/runs/lrgrid-3seeds-20261120/inputs/search-b6a975d70d8b56/recipe.json",
+  "methods": [
+    "v5-n033-research-glue-v1"
+  ],
+  "seeds": [
+    1243
+  ],
+  "execution": {
+    "python": "/home/wyr/greedy_lore/.venv/bin/python",
+    "timeout_seconds": 0,
+    "tracking": {
+      "mode": "disabled"
+    },
+    "environment": {
+      "OMP_NUM_THREADS": "4",
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "0",
+      "NCCL_DEBUG": "WARN"
+    }
+  }
+}
