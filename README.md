@@ -233,3 +233,7 @@ GLUE/CIFAR FP32 配置不变。新研究通过历史计划复用已完成的任�
 python3 -m glval study-status runs/lrgrid-3seeds-graph-20261122
 python3 -m glval study-report runs/lrgrid-3seeds-graph-20261122
 ```
+
+## 为什么保留 `campaigns/`
+
+`campaigns/` 用来保留历史实验的原始配置和来源脚本，并维持旧路径到迁移后 `runs/campaign-*/` 归档的兼容链接，方便核对实验来源、迁移记录和历史引用。历史运行产物以 `runs/campaign-*/` 为归档位置；`campaigns/` 中的旧脚本仅供查阅，不是新实验的运行入口。新实验统一通过 `glval` 创建在 `runs/` 下。
